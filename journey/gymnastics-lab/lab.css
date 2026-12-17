@@ -1,0 +1,8 @@
+.lab-choices,#lab-phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+.lab-choices button,#lab-slow{font:inherit;padding:.45rem .8rem;border:1px solid #aa879e;border-radius:.28rem;background:transparent;color:inherit}
+.lab-choices button[aria-pressed=true]{background:#e8cbd8;color:#302437}
+.lab-screen{background:#292134;border-radius:.4rem;overflow:hidden}
+.lab-screen video{display:block;width:100%;height:auto;max-height:64vh}
+.scene-caption details{margin-top:.7rem}
+.scene-caption summary{cursor:pointer}
+.scene-caption .lab-note{font-size:.8rem;color:#67576c}

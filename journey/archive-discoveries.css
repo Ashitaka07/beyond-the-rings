@@ -1,0 +1,18 @@
+.archive-discovery{font:inherit;color:#75462e;background:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:.28em}
+.archive-discovery:hover,.archive-discovery:focus-visible{text-decoration-style:solid}
+.archive-discovery:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.archive-discovery-line{margin:1rem 0;line-height:1.8}
+.archive-discovery-card{box-sizing:border-box;width:min(90vw,470px);padding:1.55rem 1.7rem;color:#30241d;background:#fffaee;border:1px solid #ae895f;border-radius:.35rem;box-shadow:0 12px 50px #291a2250;font:16px/1.65 system-ui,sans-serif}
+.archive-discovery-card::backdrop{background:#33261f80}
+.archive-discovery-card form{float:right;margin:0 0 .7rem .7rem}
+.archive-discovery-card form button{font:inherit;color:inherit;background:transparent;border:1px solid #ae895f;padding:.18rem .55rem;cursor:pointer}
+.archive-discovery-card h2{font-size:1.6rem;margin:.3rem 0}
+.archive-discovery-card a{color:#75462e}
+.archive-discovery-status{color:#75462e;margin:0;font-size:.85rem}
+.archive-discovery-detail{font-weight:650}
+.passport-discovery-mark{display:grid;place-items:center;width:80px;height:80px;border:1px solid #ae895f;border-radius:50%;background:#eee0c4;color:#68442e;font-size:1.15rem}
+#olympic-passport .locked .passport-discovery-mark{filter:grayscale(1);opacity:.5}
+body:has(.guide-bar) .achievement-toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);padding:.5rem 1rem;background:#382e28;color:#fff5e8;z-index:3}
+.achievement-toast:empty{display:none}.archive-discovery-badge{display:block;width:74px;height:74px;margin:0 0 .8rem}
+#olympic-passport .passport-discovery-icon{width:80px;height:80px;object-fit:contain}
+#olympic-passport .locked .passport-discovery-icon{filter:grayscale(1);opacity:.48}

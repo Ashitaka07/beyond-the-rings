@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海报时间轴 · 五环之外</title>
+<link rel="stylesheet" href="poster-timeline.css">
+<script defer src="olympic-posters/olympic-posters/posters-data.js"></script>
+<script defer src="site-entity-data.js"></script>
+<script defer src="world_in_motion/data/map-data.js"></script>
+<script defer src="world_in_motion/data/archive-data.js"></script>
+<script defer src="poster-timeline.js"></script>
+<link rel="stylesheet" href="olympedia-credit.css"></head>
+<body>
+<header><a href="index.html">← 五环之外</a><a href="index.html#the-art">奥运美学 ↗</a></header>
+<main>
+  <div class="poster-rail" id="poster-rail" aria-label="历届奥运海报"></div>
+  <div class="poster-guide"><a id="open-edition-guide" hidden>进入</a></div>
+  <nav class="poster-years" id="poster-years" aria-label="按年份定位"></nav>
+  <input class="years-scroll" id="years-scroll" type="range" min="0" max="1000" value="0" aria-label="横向滚动年份刻度" aria-controls="poster-years">
+</main>
+<footer class="olympedia-footer"><p class="olympedia-credit" data-site-no-translate><span lang="zh-CN">奥运统计与赛事记录参考 </span><span lang="en">Olympic statistics and results reference: </span><a href="https://www.olympedia.org/" target="_blank" rel="noopener">Olympedia</a></p></footer>
+</body>
+</html>

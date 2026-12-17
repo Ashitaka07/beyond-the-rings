@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#29283d">
+<title>第二章 · 奥运村</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="village.css">
+<link rel="stylesheet" href="../chapter.css">
+<script defer src="../passport.js"></script>
+<script defer src="village.js"></script>
+<script defer src="../chapter.js"></script>
+<link rel="stylesheet" href="../../olympedia-credit.css"></head>
+<body>
+<header><a id="village-home" href="../../index.html">← 五环之外</a><span>巴黎 · 2024</span></header>
+<main class="village-desk" id="village-desk" hidden>
+  <div class="desk-heading"><p id="badge-count" aria-live="polite"></p></div>
+  <div class="desk-grid">
+    <figure class="desk-map" aria-label="巴黎奥运场馆地图">
+      <img src="art/venue-map.png" alt="水彩地图，标有奥运村和巴黎奥运场馆" width="1536" height="1024">
+      <span class="map-venue-label map-venue-label--defense" aria-hidden="true">拉德芳斯竞技场</span>
+      <span class="map-venue-label map-venue-label--south" aria-hidden="true">南巴黎竞技场 4 号馆</span>
+      <svg viewBox="0 0 1536 1024" aria-hidden="true"><path id="route-line" pathLength="1"></path></svg>
+      <div id="venue-pins"></div>
+    </figure>
+    <section class="desk-card" aria-label="问路任务">
+      <p class="desk-label" id="round-status"></p>
+      <h2 id="sport-name" tabindex="-1" data-chapter-start></h2>
+      <p id="athlete-question"></p>
+      <button id="show-hint" type="button" aria-expanded="false" aria-controls="hint-card">查看提示</button>
+      <p id="hint-card" hidden></p>
+      <p id="desk-feedback" role="status"></p>
+      <section id="route-card" hidden><h3>从奥运村出发</h3><p id="route-steps"></p><small>路线示意</small></section>
+      <section id="reward-card" hidden>
+        <p>「谢谢！这枚徽章送给你。」</p>
+        <img id="reward-image" alt="">
+        <button id="collect-badge" type="button">收入护照</button>
+        <button id="next-athlete" type="button" hidden>下一位运动员</button>
+      </section>
+      <div id="desk-finished" hidden>
+        <button id="replay-desk" type="button">再抽两个</button>
+        <a id="go-spectate" href="../spectator/index.html">下一章 →</a>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog class="chapter-curtain" aria-labelledby="village-intro-title">
+  <div><p>第二章</p><h1 id="village-intro-title">奥运村的清晨</h1><button type="button">点击进入</button></div>
+</dialog>
+<footer class="olympedia-footer"><p class="olympedia-credit" data-site-no-translate><span lang="zh-CN">奥运统计与赛事记录参考 </span><span lang="en">Olympic statistics and results reference: </span><a href="https://www.olympedia.org/" target="_blank" rel="noopener">Olympedia</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.olympedia-credit{width:100%;margin:.5rem 0 0;padding:.3rem 1rem;text-align:center;font-size:.75rem;line-height:1.55;font-weight:400;letter-spacing:normal;color:inherit;opacity:.76}
+.olympedia-footer{padding:.35rem 0 .65rem}
+.olympedia-footer .olympedia-credit{margin:0}
+.olympedia-credit a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+html:not([lang=en]) .olympedia-credit [lang=en],html[lang=en] .olympedia-credit [lang=zh-CN]{display:none}

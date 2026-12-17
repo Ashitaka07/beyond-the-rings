@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>巴黎奥运展馆 · 五环之外</title>
+  <link rel="stylesheet" href="exhibition.css">
+  <link rel="stylesheet" href="../chapter.css">
+  <script defer src="../../three.min.js"></script>
+  <script defer src="exhibition-photos.js"></script>
+  <script defer src="exhibition-pins.js"></script>
+  <script defer src="exhibition-objects.js"></script>
+  <script defer src="../passport.js"></script>
+  <script defer src="exhibition.js"></script>
+</head>
+<body>
+  <header class="exhibition-header">
+    <div><p>第四章</p><h1>巴黎奥运展馆</h1></div>
+    <nav class="exhibition-links" aria-label="离开展厅">
+      <a href="../../poster-timeline.html?edition=2024-paris">海报展廊 ↗</a>
+      <a href="../../index.html#play-complete">结束旅程 · 返回章节 ↗</a>
+    </nav>
+  </header>
+  <main>
+    <p id="favorite-exhibit-status" class="favorite-exhibit-status" role="status">请挑选你最喜欢的展品。打开展品卡即可选择。</p>
+    <section class="exhibition-view" aria-label="巴黎奥运展馆三维漫游">
+      <div id="room" tabindex="0" aria-label="展厅画面"></div>
+      <p class="exhibition-help">W A S D / ↑ ↓ ← → 移动 · 拖动转向 · 靠近展品按 E 查看</p>
+      <p id="exhibition-status" class="exhibition-status" role="status"></p>
+      <button id="near-exhibit" class="near-exhibit" type="button" hidden></button>
+      <div class="exhibition-pad" id="exhibition-pad" aria-label="方向控制">
+        <button type="button" data-move="forward" aria-label="向前">↑</button>
+        <button type="button" data-move="left" aria-label="向左">←</button>
+        <button type="button" data-move="back" aria-label="向后">↓</button>
+        <button type="button" data-move="right" aria-label="向右">→</button>
+      </div>
+    </section>
+    <nav id="exhibition-directory" hidden aria-label="展品目录"></nav>
+  </main>
+  <dialog id="exhibit-dialog" aria-labelledby="exhibit-title">
+    <form method="dialog"><button autofocus>关闭</button></form>
+    <img id="exhibit-photo" alt="">
+    <section id="object-preview" hidden aria-label="立体展品近看">
+      <div id="object-stage"></div>
+      <div class="object-controls">
+        <button id="object-turn" type="button">翻面</button>
+        <button id="object-ignite" type="button" aria-pressed="false" hidden>点亮火炬</button>
+        <button id="object-zoom-in" type="button" aria-label="放大">＋</button>
+        <button id="object-zoom-out" type="button" aria-label="缩小">－</button>
+        <button id="object-reset" type="button">复位</button>
+      </div>
+    </section>
+    <div class="exhibit-copy">
+      <p id="exhibit-kind"></p>
+      <h2 id="exhibit-title"></h2>
+      <p id="exhibit-description"></p>
+      <button id="favorite-exhibit" class="favorite-exhibit" type="button" aria-pressed="false">选为最喜欢的展品</button>
+      <p id="favorite-unlock" role="status" hidden></p>
+      <a id="exhibit-photo-source" target="_blank" rel="noopener" hidden></a>
+      <a id="exhibit-report-image" target="_blank" rel="noopener" hidden></a>
+      <a id="exhibit-chapter-one" href="../paris-seine/index.html" hidden>回看第一章 · 塞纳河开幕式</a>
+      <a id="exhibit-source" target="_blank" rel="noopener" hidden>查看资料 ↗</a>
+    </div>
+    <div id="exhibit-gallery" class="exhibit-gallery" hidden></div>
+  </dialog>
+  <footer><small>奥运统计与赛事记录参考 <a href="https://www.olympedia.org/" target="_blank" rel="noopener">Olympedia</a></small></footer>
+</body>
+</html>

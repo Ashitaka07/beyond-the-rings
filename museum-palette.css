@@ -1,0 +1,237 @@
+@font-face{
+  font-family:"Source Han Serif Museum";
+  src:url("museum-photos/Museum-Serif.ttf") format("truetype");
+  font-style:normal;font-weight:200 900;font-display:swap
+}
+.museum{
+  --exhibition-paper:#f7f3e9;
+  --museum-serif:"Source Han Serif Museum","Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+}
+:is(.theme-nations,.module-nations,.module-atlas){--module-accent:#225e83}
+:is(.theme-arena,#her-arena){--module-accent:#67419b}
+:is(.theme-body,#the-body){--module-accent:#34343b}
+:is(.theme-sport,.module-sport){--module-accent:#23634a}
+:is(.theme-art,#the-art){--module-accent:#8f393b}
+
+body.museum.module-page,#her-arena,#the-body,#the-art,#archive-hall{
+  background-color:var(--exhibition-paper)!important;
+  background-image:none;
+}
+body.museum :is(.module-lead,.module-nations .hero .wrap){
+  border-bottom:1px solid #6d594540;
+  min-height:270px;
+  padding-inline:clamp(22px,4vw,48px);
+  background-color:var(--exhibition-paper);
+  background-image:none;
+}
+body.museum .module-lead .module-photo{padding:10px;background:#fff9edcc;box-shadow:0 6px 16px #392a2517}
+body.museum .module-photo img{object-fit:cover;height:clamp(136px,17vw,215px);max-height:none}
+body.museum .module-lead :is(h1,h2){color:var(--module-accent);font-weight:550}
+body.museum :is(#her-arena,#the-body,#the-art).wrap,.museum.module-page main>.wrap{width:min(1360px,94vw)}
+.museum :is(#her-arena,#the-body,#the-art,.module-page) :is(.panel,.postcard,.venues){background:#fffcf4}
+html:not([lang=en]) body.museum :is(.module-lead h1,.module-lead h2,.chapter h2,.module-page h2,#the-art h3,.archive-subtitle,.archive-name,.olympia-title){font-family:var(--museum-serif)}
+body.museum .module-mast nav{display:grid;grid-template-columns:auto repeat(5,minmax(max-content,1fr));align-items:stretch;gap:0;justify-content:normal;overflow-x:auto}
+body.museum .module-mast nav a{white-space:nowrap;display:flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem clamp(8px,2vw,24px)}
+body.museum .module-mast nav a:first-child{margin:0;border-inline-end:1px solid #dedde0}
+body.museum .module-mast nav a[aria-current=page]{color:var(--module-accent,#393048);border-color:currentColor}
+#home .olympia-intro h1{font-size:clamp(2.8rem,6.1vw,6.4rem);font-weight:300;letter-spacing:-.055em}
+#home .olympia-intro h1 em{font-weight:inherit}
+#home .olympia-title{font-family:var(--museum-serif);font-weight:350;font-size:clamp(1rem,1.8vw,1.5rem)}
+
+
+/* Shared desktop exhibition grid. Let text and captions set their own height. */
+.museum{--exhibition-width:min(1360px,94%)}
+body.museum .module-mast nav,
+body.museum .switchbar .module-switch{
+  width:var(--exhibition-width);
+  margin-inline:auto;
+  grid-template-columns:9rem repeat(5,minmax(0,1fr));
+  overflow:visible;
+}
+body.museum .module-mast nav a{
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+  line-height:1.55;
+  padding-inline:.5rem;
+}
+body.museum :is(.body-cover,.art-cover),
+body.museum.module-nations .hero{padding-block:0}
+body.museum :is(#her-arena.wrap,#the-body .wrap,#the-art .wrap,.module-chapters.wrap),
+body.museum.module-page main > .wrap,
+body.museum.module-page :is(.hero,.cover) > .wrap{
+  width:var(--exhibition-width);
+  max-width:none;
+  margin-inline:auto;
+}
+body.museum :is(.module-lead,.cover .module-lead,.art-cover .module-lead){
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  align-items:start;
+  width:100%;
+  gap:clamp(16px,4vw,60px);
+  margin-block:0;
+  padding-block:38px;
+}
+body.museum .module-lead > :first-child{min-width:0}
+body.museum .module-lead > :first-child > :is(.eyebrow,.kicker,.art-kicker){
+  margin:0;
+  font-size:.82rem;
+  line-height:1.55;
+}
+body.museum .module-lead :is(h1,h2){
+  line-height:1.24;
+  overflow-wrap:anywhere;
+}
+html:not([lang=en]) body.museum :is(.module-lead h1,.module-lead h2,.olympia-title){
+  letter-spacing:0;
+  line-height:1.35;
+}
+body.museum .module-photo figcaption{overflow-wrap:anywhere}
+
+/* Fragment links to an exhibition must leave its navigation in view. */
+body.museum :is(#her-arena,#the-body,#the-art){scroll-margin-top:61px}
+
+html:has(body.museum),
+body.museum,
+body.museum :is(#play-hall,#archive-hall,.module-mast,.cover,.body-cover,.art-cover,.hero,.module-lead,footer){
+  background:var(--exhibition-paper,#f7f3e9)!important;
+}
+body.museum .module-mast nav a{background:transparent}
+body.museum :is(#her-arena,#the-body,#the-art,.module-lead) :is(.panel,.chapter,.body-module,.art-section,.module-photo,.card,.art-card,.ticket-card),
+body.museum.module-page :is(.panel,.card,.postcard,.venues,.topic-grid article){
+  background:var(--exhibition-paper);
+  box-shadow:none;
+}
+body.museum :is(#her-arena,#the-body,#the-art) :is(h2,h3,h4,.subtitle,.question,.eyebrow,.kicker,.art-kicker),
+body.museum.module-page :is(h1,h2,h3,h4,.subtitle,.question,.eyebrow,.kicker),
+body.museum .module-lead > :first-child > p,
+body.museum .orbit-link:hover,
+body.museum .orbit-link:focus-visible{
+  color:var(--module-accent);
+}
+
+body.museum :is(#her-arena,#the-body,#the-art) .module-lead > :first-child > p{
+  color:var(--module-accent);
+}
+
+/* Suppress a home-page flash on direct exhibition links. */
+.module-loading #home{display:none}
+
+body.museum #the-art #poster-exhibition{--module-accent:#222;--accent:#222}
+body.museum #the-art .gallery-nav a[href="#art-gallery"][aria-current="page"]{
+  background:#222;color:#fff;border-color:#222;
+}
+body.museum #poster-exhibition :is(h2,h3,h4,.art-kicker,.art-actions a,.art-actions button){
+  color:#222;
+}
+
+body.museum #the-art .gallery-nav a[aria-current="page"]{
+  background:#222;color:#fff;border-color:#222;
+}
+body.museum #ticket-gallery :is(h3,h4){color:#222}
+body.museum #the-art :is(.year-controls button,.year-image):is(:hover,:focus-visible):not(:disabled){
+  background:#222;color:#fff;border-color:#222;
+}
+#the-art :is(#art-cards,#ticket-grid){
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:16px;
+  background:none;
+  border:0;
+}
+#the-art .year-card{
+  min-width:0;
+  display:grid;
+  grid-template-rows:auto auto 1fr auto;
+  gap:10px;
+  padding:14px;
+  border:1px solid #989088;
+}
+#the-art .year-card :is(h4,p){margin:0}
+#the-art .year-image{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  padding:8px;
+  border:1px solid #c8c0b5;
+}
+#the-art .year-image img{display:block;width:100%;height:100%;object-fit:contain}
+#the-art .year-controls{display:flex;align-items:center;justify-content:space-between}
+#the-art .year-controls button{min-width:42px}
+#the-art .year-color::before{
+  content:"";
+  display:inline-block;
+  width:.85em;
+  height:.85em;
+  margin-right:.35em;
+  border:1px solid #61584f;
+  border-radius:50%;
+  background:var(--swatch);
+}
+#the-art #art-timeline{display:grid;gap:7px;overflow:visible;margin-block:20px}
+#the-art .spectrum-year{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:center}
+#the-art .spectrum-year > strong{font-variant-numeric:tabular-nums}
+#the-art .spectrum-tracks{display:grid;gap:3px}
+#the-art .spectrum-track{
+  width:100%;
+  min-height:16px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:var(--spectrum,#ded8cc);
+}
+#the-art .spectrum-track:is([aria-pressed=true],:focus-visible){
+  color:#222;
+  background:var(--spectrum,#ded8cc);
+  outline:1px solid #222;
+  outline-offset:2px;
+}
+
+#the-art .gallery-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mascot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+#mascot-image img{display:block;max-width:100%;max-height:62vh;margin:auto;object-fit:contain}
+
+/* Keep the five exhibition entry points on the same scale. */
+html:has(body.museum.module-page),
+html:has(body.museum #switchbar:not([hidden])){scrollbar-gutter:stable}
+body.museum .module-mast nav{min-height:60px;padding-block:8px}
+body.museum :is(#her-arena,#the-body,#the-art) .module-lead,
+body.museum:is(.module-nations,.module-sport) .module-lead{
+  min-height:310px;
+  max-width:none;
+  padding:clamp(24px,3vw,38px) clamp(22px,4vw,48px);
+  align-items:center;
+}
+body.museum :is(#her-arena,#the-body,#the-art) .module-lead :is(h1,h2),
+body.museum:is(.module-nations,.module-sport) .module-lead :is(h1,h2){
+  font-size:clamp(30px,4.2vw,58px);
+  line-height:1.24;
+  margin:.16em 0;
+}
+body.museum :is(#her-arena,#the-body,#the-art) .module-lead > :first-child > p:not(.eyebrow),
+body.museum:is(.module-nations,.module-sport) .module-lead > :first-child > p:not(.eyebrow){
+  font-size:1.05rem;
+  line-height:1.65;
+}
+body.museum :is(#her-arena,#the-body,#the-art) .module-lead .module-photo img,
+body.museum:is(.module-nations,.module-sport) .module-lead .module-photo img{
+  height:clamp(145px,17vw,215px);
+  width:100%;
+  object-fit:cover;
+}
+/* Module-wide interactive panels use the same outer edges as their lead. */
+body.museum :is(#her-arena,#the-body,#the-art) > :is(.athlete-deck,.poster-puzzle),
+body.museum.module-nations main > .athlete-deck{
+  width:var(--exhibition-width);
+  margin:1.65rem auto 2.5rem;
+}
+body.museum #her-arena > .athlete-deck{width:100%}
+body.museum :is(#her-arena,#the-body,#the-art) > .module-lead:not(.wrap){width:100%}
+@media(max-width:680px){
+  body.museum :is(#her-arena,#the-body,#the-art) .module-lead,
+  body.museum:is(.module-nations,.module-sport) .module-lead{
+    min-height:0;
+    grid-template-columns:1fr;
+  }
+}

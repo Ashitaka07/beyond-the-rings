@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>体操动作试映 · 五环之外</title>
+  <link rel="stylesheet" href="../spectator/spectator.css">
+  <link rel="stylesheet" href="../../olympedia-credit.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header><a href="../olympic-village/index.html">← 回奥运村</a><a href="../../index.html">五环之外</a></header>
+  <main>
+    <h1>体操动作试映</h1>
+    <nav class="lab-choices" aria-label="选择动作短片">
+      <button type="button" data-clip="ribbon" aria-pressed="true">带操</button>
+      <button type="button" data-clip="beam" aria-pressed="false">平衡木</button>
+      <button type="button" data-clip="trampoline" aria-pressed="false">蹦床</button>
+    </nav>
+    <div class="lab-screen">
+      <video id="lab-film" width="768" height="512" playsinline controls preload="metadata"></video>
+    </div>
+    <section class="scene-caption" aria-labelledby="lab-name">
+      <small id="lab-category"></small>
+      <h2 id="lab-name"></h2>
+      <p id="lab-caption" role="status"></p>
+      <div id="lab-phases" aria-label="播放片段"></div>
+      <button id="lab-slow" type="button" aria-pressed="false">半速播放</button>
+      <details>
+        <summary>看完再打开 · 观察提示</summary>
+        <p id="lab-observation"></p>
+      </details>
+      <p class="lab-note">自制动作示意，演示片段经过简化。</p>
+    </section>
+  </main>
+  <footer class="olympedia-footer"><p class="olympedia-credit">奥运统计与赛事记录参考 <a href="https://www.olympedia.org/" target="_blank" rel="noopener">Olympedia</a></p></footer>
+</body>
+</html>

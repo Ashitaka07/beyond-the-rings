@@ -1,0 +1,51 @@
+:root{color:#2c2521;background:#f4efe6;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+header{display:flex;justify-content:space-between;padding:1rem clamp(1rem,5vw,5rem);border-bottom:1px solid #d5c9b9}
+a{color:inherit;text-underline-offset:.25em}
+main{padding-top:clamp(1.3rem,6vh,4.5rem)}
+.poster-rail{--card-width:clamp(210px,29vw,320px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:1.55rem max(0px,calc((100% - var(--card-width))/2));scrollbar-width:none;overscroll-behavior-inline:contain}
+.poster-rail{position:relative}
+.poster-rail::-webkit-scrollbar{display:none}
+.poster-slide{flex:0 0 var(--card-width);padding:0 .4rem;scroll-snap-align:center;perspective:1050px;position:relative}
+.poster-trigger{display:block;width:100%;aspect-ratio:3/4;border:0;padding:0;background:transparent;color:inherit;cursor:pointer;transform:scale(.76) rotateY(var(--tilt,0deg));transition:transform .35s ease,opacity .35s;opacity:.76;text-align:left;font:inherit}
+.poster-slide.active .poster-trigger{transform:none;opacity:1}
+.poster-flip{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s ease}
+.poster-trigger[aria-pressed=true] .poster-flip{transform:rotateY(180deg)}
+.poster-face{position:absolute;inset:0;display:block;backface-visibility:hidden;border-radius:.2rem;overflow:hidden;box-shadow:0 12px 25px #3a2a2630}
+.poster-front{background:#e8dfd3}
+.poster-front img{display:block;width:100%;height:100%;object-fit:contain}
+.poster-back{transform:rotateY(180deg);background:var(--poster-color);color:var(--poster-ink);padding:clamp(.85rem,2vw,1.4rem);display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}
+.poster-heading{display:grid;gap:.25rem}
+.poster-back strong{font:700 clamp(1.13rem,2.2vw,1.8rem)/1.12 "Songti SC",SimSun,serif}
+.poster-facts{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .4rem;border-block:1px solid currentColor;padding:.3rem 0;font-size:.77rem}
+.poster-fact{display:flex;justify-content:space-between;gap:.2rem}
+.poster-fact b{font-weight:550}
+.poster-ranking{display:grid;gap:.17rem;font-size:.77rem}
+.poster-medal-row{display:flex;justify-content:space-between;gap:.45rem}
+.poster-meta{font-size:.66rem;line-height:1.3}
+.poster-years{display:flex;overflow-x:auto;gap:.38rem;margin:0 auto;padding:.45rem;width:min(960px,94%);scrollbar-width:none}
+.poster-years::-webkit-scrollbar{display:none}
+.years-scroll{display:block;appearance:none;width:min(960px,94%);height:20px;margin:0 auto 1.4rem;background:transparent;cursor:ew-resize;opacity:0;transition:opacity .2s ease}
+.years-scroll:focus,.years-scroll:active{opacity:1}
+.years-scroll::-webkit-slider-runnable-track{height:5px;background:transparent}
+.years-scroll::-moz-range-track{height:5px;background:transparent}
+.years-scroll::-webkit-slider-thumb{appearance:none;width:var(--thumb-width,10%);height:5px;border:0;border-radius:5px;background:#62534268}
+.years-scroll::-moz-range-thumb{width:var(--thumb-width,10%);height:5px;border:0;border-radius:5px;background:#62534268}
+.years-scroll[hidden]{display:none}
+.poster-years button{flex:none;padding:.9rem .62rem .25rem;position:relative;font:inherit;font-size:.88rem;color:#66594f;background:transparent;border:0;cursor:pointer}
+.poster-years button::before{content:"";position:absolute;left:50%;top:.18rem;width:1px;height:.42rem;background:currentColor}
+.poster-years button[aria-current=true]{color:#2c2521;font-weight:750}
+.poster-years button[aria-current=true]::before{width:2px;height:.65rem;background:#9c4c36}
+button:focus-visible,a:focus-visible{outline:2px solid #846245;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.poster-flip,.poster-trigger,.years-scroll{transition:none}}
+.poster-guide{text-align:center;min-height:3.25rem;padding:.25rem 1rem .5rem}
+.poster-guide a{display:inline-block;background:#382e28;color:#fff5e8;padding:.5rem .85rem;text-decoration:none}
+.poster-guide a:not([hidden]){animation:guide-reveal .23s ease .5s both}
+.poster-guide a[hidden]{display:none}
+@keyframes guide-reveal{
+  from{visibility:hidden;opacity:0;transform:translateY(5px)}
+  1%{visibility:visible}
+  to{visibility:visible;opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.poster-guide a:not([hidden]){animation:none}}

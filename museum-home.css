@@ -1,0 +1,71 @@
+.passport-trigger{margin-top:1rem;padding:.45rem .8rem;border:1px solid currentColor;border-radius:.3rem;background:#231f2988;color:#fff4df;cursor:pointer;font:inherit}
+.passport-trigger span{margin-left:.5rem;font-variant-numeric:tabular-nums}
+#olympic-passport{box-sizing:border-box;width:min(760px,94vw);max-height:88vh;overflow:auto;border:1px solid #b79770;border-radius:.4rem;padding:clamp(1rem,3vw,2rem);background:#fff2df;color:#392d39}
+#olympic-passport::backdrop{background:#211b32b8}
+.passport-header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.passport-header h2{margin:0}
+.passport-section{margin-top:1.25rem}
+.passport-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.35rem;border-bottom:1px solid #d5b998}
+.passport-section-heading h3{margin:0;font-size:1rem}
+.passport-section-heading span{font-size:.86rem;color:#694f44;font-variant-numeric:tabular-nums}
+#olympic-passport .passport-section ul{margin-top:.55rem}
+.passport-header button{padding:.3rem .6rem;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#olympic-passport ul{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem}
+#olympic-passport li{display:grid;justify-items:center;align-content:start;text-align:center;padding:.55rem .3rem;border:1px solid #d5b998;border-radius:.3rem;gap:.2rem}
+#olympic-passport li img{width:75px;height:75px;object-fit:contain}
+#olympic-passport .passport-medal{width:80px;height:80px;background-size:300% 200%;background-repeat:no-repeat;border-radius:50%;clip-path:circle(47%)}
+#olympic-passport li.locked .passport-medal{filter:grayscale(1);opacity:.28}
+#olympic-passport li a{color:inherit;text-underline-offset:.18em}
+#olympic-passport .passport-ticket{width:100%;height:75px;background-size:100% auto;background-repeat:no-repeat;background-position:center top;background-origin:content-box;background-clip:content-box;padding:17px 0}
+#olympic-passport .passport-ticket[data-event="gymnastics"]{background-position:center bottom}
+#olympic-passport li.locked .passport-ticket{filter:grayscale(1);opacity:.28}
+#olympic-passport li.locked img{filter:grayscale(1);opacity:.28}
+#olympic-passport li small{line-height:1.35;color:#694f44}
+#home.museum-home{
+  --ivory:#fff7e8;--rule:#f7ecd551;--night:#101d31;
+  display:block;position:relative;isolation:isolate;min-height:100svh;
+  padding:clamp(16px,3vw,44px);color:var(--ivory);background:var(--night);
+}
+.olympia-painting,.olympia-tint,.olympia-frost{position:absolute;inset:0;pointer-events:none}
+.olympia-painting{z-index:-3;width:100%;height:100%;object-fit:cover;object-position:55% 52%}
+.olympia-frost{
+  z-index:-2;background:#a4b9ca20;backdrop-filter:blur(11px) saturate(.82);
+  mask-image:radial-gradient(ellipse 290px 230px at var(--x,76%) var(--y,55%),transparent 2%,#0004 48%,black 100%);
+}
+.olympia-tint{
+  z-index:-1;background:linear-gradient(90deg,#091326e8 0%,#111f35b8 43%,#15233925 100%),linear-gradient(0deg,#0b1423ce,transparent 37%);
+}
+.olympia-shell{display:grid;grid-template-rows:auto 1fr auto;width:min(1440px,100%);min-height:calc(100svh - 2 * clamp(16px,3vw,44px));margin:auto;border:1px solid var(--rule)}
+.olympia-mast{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding:14px clamp(15px,4vw,55px);font-size:.77rem;letter-spacing:.14em}
+.olympia-intro{align-self:center;max-width:980px;padding:clamp(38px,8vh,84px) clamp(17px,7vw,100px)}
+.olympia-intro h1{margin:0;color:var(--ivory);font:400 clamp(3.2rem,8vw,8.5rem)/.87 "Baskerville","Palatino Linotype",Georgia,serif;letter-spacing:-.072em}
+.olympia-intro h1 em{font-weight:400}
+.olympia-title{font:500 clamp(1.05rem,2.1vw,1.8rem)/1.4 "Songti SC",SimSun,serif;letter-spacing:.24em;margin:19px 0 7px}
+.olympia-deck{margin:0 0 24px;color:var(--ivory);font-size:clamp(.88rem,1.3vw,1.02rem)}
+#home .home-entries{width:min(100%,440px);gap:8px;background:none;border:0}
+#home .home-entries a{padding:10px clamp(8px,2vw,16px);background:#101622;color:var(--ivory);border:1px solid var(--rule)}
+#home .home-entries a:hover,#home .home-entries a:focus-visible{background:var(--ivory);color:var(--night)}
+#home a:focus-visible{outline-color:var(--ivory);outline-offset:3px}
+.olympia-credit{border-top:1px solid var(--rule);padding:11px clamp(15px,4vw,55px);font-size:.76rem}
+.olympia-credit a{color:inherit;text-underline-offset:3px}
+
+#archive-hall .archive-head{padding-block:clamp(14px,3vw,36px)}
+#archive-hall .archive-head h2{font-size:clamp(2.4rem,5vw,5rem);letter-spacing:-.065em}
+.archive-orbits{margin:clamp(22px,5vw,54px) auto 0}
+.archive-orbits .ring-stage{width:min(100%,950px);margin:auto}
+.archive-orbits canvas,.archive-orbits svg{pointer-events:none}
+.orbit-link{
+  position:absolute;z-index:2;display:grid;place-content:center;text-align:center;
+  left:var(--cx);top:var(--cy);width:22.3%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;color:#202523;text-decoration:none;padding:2%;font-weight:650;
+  font-size:clamp(.7rem,2vw,1.42rem);line-height:1.13;
+}
+.orbit-link:hover,.orbit-link:focus-visible{background:#fffcf385;color:#202523}
+@media(max-width:680px){
+  .olympia-frost{mask-image:none;backdrop-filter:blur(5px)}
+  .olympia-tint{background:linear-gradient(90deg,#091326d8,#111f358f)}
+  .olympia-painting{object-position:61% 50%}
+  .orbit-link{font-size:clamp(.63rem,2.95vw,1rem)}
+}
+@media(prefers-reduced-motion:reduce){.olympia-frost{mask-image:none}}
+

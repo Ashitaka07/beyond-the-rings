@@ -1,0 +1,45 @@
+/* Exhibition navigation and lead photographs */
+body.museum .module-mast{background:#fff;border-bottom:1px solid #dedde0;color:#282522;width:100%;margin:0;padding:0;display:block}
+.module-mast nav{width:min(1360px,94vw);margin:auto;min-height:60px;padding:8px 0;display:flex;align-items:center;justify-content:flex-start;gap:4px 19px;flex-wrap:wrap}
+body.museum .module-mast nav a{padding:.44rem 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:#fff;color:#2d2933;font-size:.88rem;font-weight:650;text-decoration:none}
+body.museum .module-mast nav a[aria-current=page]{border-color:currentColor;color:#67419b;background:#fff}
+.module-mast nav a:first-child{margin-inline-end:8px}
+.museum .module-chapters{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:0 auto 10px;padding-block:12px;border-bottom:1px solid #ddd}
+.museum .module-chapters a{color:inherit;text-underline-offset:.2em}
+.museum .module-lead,.museum .cover .module-lead,.museum .art-cover .module-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,60px);padding-block:clamp(18px,4vw,38px);margin-block:0}
+.museum .module-lead h1,.museum .module-lead h2{color:var(--module-accent,#393048);font:650 clamp(30px,5vw,65px)/1.07 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:-.03em;margin:8px 0}
+.museum .module-lead .question{font-size:clamp(1rem,1.65vw,1.25rem);line-height:1.55}
+.museum .module-photo{margin:0;min-width:0}
+.museum .module-photo img{width:100%;height:auto;max-height:230px;object-fit:contain;object-position:center;display:block;border:0;box-shadow:none}
+.museum .module-photo figcaption{color:#56565c;font-size:.76rem;line-height:1.5;margin:6px 0 0}
+.museum .module-photo a{color:inherit}
+#her-arena{--module-accent:#60339b}
+#the-body{--module-accent:#126052}
+#the-art{--module-accent:#95473a}
+.module-nations{--module-accent:#49567e}
+.module-sport{--module-accent:#8c352d}
+.module-atlas{--module-accent:#1f6470}
+.module-atlas .module-lead .modes{justify-content:flex-start;margin-top:12px}
+.module-sport .sports-icon-strip{display:flex;transform:none;padding:10px 0;width:min(100%,520px);gap:10px}
+.module-sport .sports-icon-strip img{min-width:0;width:min(16%,86px);background:#fff}
+html:not([lang=en]) body.module-page,html:not([lang=en]) body.museum :is(#her-arena,#the-body,#the-art){background:#fff;color:#27272c}
+html:not([lang=en]) .museum .module-page,
+html:not([lang=en]) .museum :is(.body-cover,.art-cover,.cover,.module-nations .hero){background:#fff;color:#27272c}
+html:not([lang=en]) body.module-nations .hero{background:#fff;color:#27272c}
+html:not([lang=en]) body.museum :is(.body-module,.art-section,.timeline-wrap,.postcard,.venues,.panel,.readout,.facts span,.art-card,.pill,.ticket-card,.art-palette,.map-label,.art-actions a,.art-actions button,.module-page button,.gallery-nav a){
+  background:#fff;color:#29292f;border-color:#dedde0;box-shadow:none
+}
+html:not([lang=en]) body.module-page :is(button,input,select),html:not([lang=en]) body.module-atlas dialog{background:#fff;color:#29292f;border-color:#dedde0}
+html:not([lang=en]) body.museum :is(.eyebrow,.kicker,.art-kicker){color:#59545e}
+html:not([lang=en]) body.module-atlas :is(a,.map-label small,.legend,.venues-list small){color:#265a64}
+html:not([lang=en]) body.museum :is(button[aria-current=true],button[aria-pressed=true],.gallery-nav a[aria-current=page]){background:#fff;color:#62369b;border-color:#62369b}
+html:not([lang=en]) body.museum :is(.body-module .card,.topic-grid article,.rail,.art-swatch-list span,.museum .ticket-grid){background:#fff;color:#333}
+@media(max-width:680px){
+  .module-mast nav{gap:2px 12px}
+  .museum .module-lead,.museum .cover .module-lead,.museum .art-cover .module-lead{grid-template-columns:1fr;gap:15px}
+  .museum .module-photo img{max-height:190px}
+}
+
+
+html:not([lang=en]) body.museum :is(#the-body .body-cover,#the-art .art-cover),html:not([lang=en]) body.museum.module-sport .cover{background:#fff;color:#27272c}
+html:not([lang=en]) body.museum :is(#the-body .body-cover,#the-art .art-cover) .eyebrow{color:#59545e}

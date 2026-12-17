@@ -1,0 +1,61 @@
+:root{color:#2c2521;background:#f4efe6;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:2px solid #846245;outline-offset:4px}
+.guide-bar{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;padding:1rem clamp(1rem,5vw,5rem);border-bottom:1px solid #d5c9b9;position:sticky;top:0;background:#f4efe6;z-index:2}
+.guide-bar a:first-child{margin-right:auto}
+h1,h2,h3{font-family:"Songti SC",SimSun,serif;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,4rem);margin:.3rem 0}
+h2{font-size:clamp(1.35rem,3vw,2rem)}
+.guide-meta{color:#65574b}
+.guide-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem}
+figure{margin:0}
+figure img{display:block;width:100%;height:155px;object-fit:contain;background:#fff9ee;border:1px solid #d5c9b9}
+figcaption{font-size:.84rem;margin-top:.35rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #ded0c0;padding:.4rem .55rem}
+th:first-child,td:first-child{text-align:left}
+.table-scroll{overflow:auto}
+summary{cursor:pointer;margin:1rem 0}
+
+/* Edition showcase */
+#guide{max-width:78rem;margin-inline:auto;padding:clamp(2rem,6vw,5rem) clamp(1rem,4vw,2.5rem)}
+#guide-heading{border-bottom:1px solid #ab8d72;padding-bottom:1.4rem;margin-bottom:2rem}
+
+#guide h1{font-size:clamp(2.4rem,7vw,5.4rem);font-weight:550;letter-spacing:-.055em}
+.edition-cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.8rem,2vw,1.35rem);align-items:start}
+.edition-card{--paper:#fbf3e5;--edge:#91603f;grid-column:span 4;min-width:0;color:#292320;background:var(--paper);border:1px solid color-mix(in srgb,var(--edge) 35%,transparent);border-radius:.45rem;box-shadow:0 .75rem 1.6rem #50362518;transition:transform .24s ease,box-shadow .24s ease;scroll-margin-top:6rem}
+.edition-card[data-topic=women]{--paper:#eee5f2;--edge:#705480}
+.edition-card[data-topic=body]{--paper:#e9eddc;--edge:#546447}
+.edition-card[data-topic=nations]{--paper:#f3e5d1;--edge:#88512d}
+.edition-card[data-topic=language]{--paper:#eadfd5;--edge:#795c47;grid-column:span 4}
+.edition-card[data-topic=art]{--paper:#eeddd0;--edge:#8c4d40;grid-column:span 8}
+.edition-card>summary{display:block;position:relative;list-style:none;margin:0;padding:1.25rem;min-height:12rem;cursor:pointer}
+.edition-card>summary::-webkit-details-marker{display:none}
+.edition-card-label{display:block;padding-inline-end:2rem;font-size:.86rem;color:var(--edge);letter-spacing:.06em}
+.edition-toggle{position:absolute;top:1rem;right:1.15rem;width:1.7rem;height:1.7rem;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;color:var(--edge);line-height:1}
+.edition-toggle::before{content:"+"}
+.edition-card[open] .edition-toggle::before{content:"−"}
+.edition-stats{display:flex;flex-wrap:wrap;gap:.7rem 1.25rem;margin-top:1rem}
+.edition-metric{display:grid;gap:.25rem}
+.edition-metric strong{font:clamp(1.95rem,4.3vw,3.4rem)/1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--edge)}
+.edition-metric>span{font-size:.78rem}
+.edition-card[data-topic=art]>summary{padding-inline-end:clamp(7rem,25%,13rem)}
+.edition-card[data-topic=art]>summary>img{position:absolute;top:1rem;right:3.5rem;width:clamp(3.75rem,10vw,6.8rem);height:9rem;object-fit:contain;filter:drop-shadow(0 .45rem .45rem #50362538)}
+.edition-detail{padding:1rem 1.25rem 1.25rem;border-top:1px solid color-mix(in srgb,var(--edge) 35%,transparent);font-size:.88rem}
+.edition-detail>:first-child{margin-top:0}
+@media(hover:hover){
+  .edition-card:hover{transform:translateY(-5px);box-shadow:0 1.1rem 2rem #50362529}
+}
+@media(max-width:850px){
+  .edition-card,.edition-card[data-topic=language],.edition-card[data-topic=art]{grid-column:span 6}
+}
+@media(max-width:540px){
+  .edition-card,.edition-card[data-topic=language],.edition-card[data-topic=art]{grid-column:1/-1}
+  .edition-card>summary{min-height:10rem}
+  .edition-card[data-topic=art]>summary>img{height:8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .edition-card{transition:none;transform:none!important}
+}

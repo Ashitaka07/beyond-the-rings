@@ -1,0 +1,34 @@
+#the-art:has(#poster-exhibition[hidden]) #poster-puzzle{display:none}
+.poster-puzzle{width:min(1120px,92vw);display:grid;grid-template-columns:1fr minmax(0,340px);align-items:center;gap:clamp(1.4rem,6vw,5rem);margin:1.65rem auto 2.5rem;padding:clamp(1.25rem,4vw,3.5rem);border:1px solid #c6a4a2;border-radius:.5rem;background:radial-gradient(ellipse at 80% 0,#ebd8d2,transparent 72%),#f9f1e9;color:var(--module-accent,#8f393b)}
+.poster-puzzle h2{font-family:var(--museum-serif,serif);font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.2;margin:0 0 .8rem}
+.poster-puzzle-controls{display:flex;flex-wrap:wrap;gap:.5rem}
+.poster-puzzle-controls button{cursor:pointer}
+.poster-puzzle figure{margin:0}
+.poster-puzzle-caption{text-align:center;margin-top:.5rem}
+.poster-puzzle-board{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));box-shadow:0 13px 27px #3b181e29}
+#the-art .poster-puzzle-board button{padding:0;border:0;border-radius:0;min-width:0;min-height:0;background-image:var(--puzzle-image);background-size:300% 300%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #fff9;cursor:pointer}
+#the-art .poster-puzzle-board button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #8f393b;z-index:1}
+#the-art .poster-puzzle-board button:disabled{opacity:1;cursor:default;box-shadow:none}
+.poster-puzzle-board button:focus-visible{outline:3px solid #8f393b;outline-offset:-3px;z-index:1}
+@media(max-width:650px){.poster-puzzle{grid-template-columns:1fr}.poster-puzzle figure{width:min(100%,340px);justify-self:center}}#the-art .poster-puzzle-board button{position:relative;touch-action:none;cursor:grab}
+#the-art .poster-puzzle-board button:disabled{cursor:default}
+#the-art .poster-puzzle-board button.is-dragging{z-index:2;cursor:grabbing;box-shadow:0 8px 20px #32181f66}
+#the-art .poster-puzzle-board button.is-locked{box-shadow:inset 0 0 0 1px #e6b96570}
+#the-art .poster-puzzle-board button.just-placed{animation:poster-piece-placed .42s ease-out}
+@keyframes poster-piece-placed{0%{filter:brightness(1.07);box-shadow:inset 0 0 0 2px #e6b965}100%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){#the-art .poster-puzzle-board button.just-placed{animation-duration:.1s}}
+
+.poster-puzzle-reward{position:fixed;inset:0;margin:auto;width:min(850px,92vw);max-height:88vh;overflow:auto;padding:0;border:1px solid #bd9e93;border-radius:.55rem;background:#fbf2e7;color:#392a28;box-shadow:0 20px 65px #301a2552}
+.poster-puzzle-reward[open]{animation:poster-reward-arrive .38s ease-out}
+.poster-puzzle-reward::backdrop{background:#21181991}
+.poster-reward-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.3rem,4vw,3rem);padding:clamp(1rem,4vw,2.5rem)}
+.poster-reward-layout>img{display:block;width:100%;max-height:67vh;object-fit:contain}
+.poster-reward-layout>article{min-width:0}
+.poster-reward-layout form{display:flex;justify-content:flex-end;margin-bottom:.6rem}
+.poster-reward-layout h2{margin:.5rem 0;font-family:var(--museum-serif,serif);color:#793b3d}
+.poster-reward-label{font-size:.83rem;color:#793b3d}
+.poster-reward-palette{display:flex;gap:.25rem;margin:1rem 0}
+.poster-reward-palette span{display:block;width:2rem;height:1.1rem;border-radius:.2rem}
+@keyframes poster-reward-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.poster-reward-layout{grid-template-columns:1fr}.poster-reward-layout>img{max-height:40vh}}
+@media(prefers-reduced-motion:reduce){.poster-puzzle-reward[open]{animation:none}}

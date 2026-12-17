@@ -1,0 +1,8 @@
+# Her Arena 数据说明
+运行：`python build.py --input /path/to/raw --output /path/to/output`，依赖 pandas。输入为用户提供的四份同名 CSV。所有输出均为原表计算，无外部补值。
+
+统计范围：1896–2022 夏冬正式奥运项目（event 后缀 (Olympic)），排除青年、1906届及非奖牌项目。1956 Equestrian Olympics 合并至1956 Summer Olympics，原届次保存在 source_game；举办城市沿用主办城市表，不代表马术实际地点。仅保留角色列表含精确标签 Comp​eted in Olympic Games（代码中无零宽字符）的运动员。角色是生涯级而非逐届/逐项目级；兼有 Non-starter 的运动员无法确定具体未出赛记录，主统计保留，另有敏感性分析。结果是基于可识别参赛角色的档案统计，不是官方实际出场人数。去重键 id/game/noc/sport/event/medal。保留原始 sport 分类和 NOC，不合并历史国家。
+
+01_editions：每届按 id 去重；02_sport_heatmap：每届每项目按 id 去重，同季节历史出现过的项目构建网格；03_sport_first_female：每季每项目首次观察到女性；04_noc_edition：每届每代表团按 id 去重；05_noc_first_female：每代表团首次观察到女性（夏冬合并）；06_noc_growth：同代表团同季节相邻有记录届次比较；07_noc_longterm：同代表团同季节首末观察值比较；08–10：按届次、代表团、项目统计个人奖牌记录，按奖牌颜色分组；对应 _people 文件统计去重获奖人数（只包含有奖牌记录的组）；11_role_sensitivity：剔除所有兼有 Non-starter 标签人员后的敏感性对照；12_clean_records：清洗后的比赛记录，可供追溯。
+
+字段：game 届次唯一标签；year 名义届次年份；season 夏冬；host_city 原表举办城市；noc 代表团代码；country 原表代表团名称；sport 原表项目；total 去重人数；female/male/unknown 对应性别人数；female_pct 女性占总人数百分比（0–100）；ambiguous_role 兼有未出赛角色人数；status observed 有记录，no_records 无记录（不是零，也不能单凭数据断言项目未开放）；previous_year/previous_female_pct 上一次有记录届次及比例；change_pp 百分点变化；years_between 年份差；first/last_year/pct/total 首末观察值；editions 有记录届数；medal 奖牌颜色；total_credits/female_credits/male_credits 个人奖牌记录数（团队每名成员分别计数，不等于官方奖牌榜）；female_credit_pct 女性个人奖牌记录占比；medalists/female_medalists/female_medalist_pct 去重获奖人数及比例；strict_total/strict_female/strict_female_pct 排除兼有未出赛角色的敏感性统计。CSV 空值及 JSON null 均表示无记录或不可计算，不得填零。首次女性记录不等于制度正式开放时间。不同项目或代表团人数不可直接相加得到全届人数。地图需要另行提供历史地理边界及 NOC 对照，原文件没有坐标或 GeoJSON；不伪造地理数据。小样本比例变化须结合人数解读。奖牌记录不能直接推断女性对官方代表团奖牌榜的贡献。

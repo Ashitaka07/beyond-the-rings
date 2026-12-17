@@ -1,0 +1,63 @@
+:root{color-scheme:dark;--ink:#fff1df;--shadow:#29283d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr;color:var(--ink);background:var(--shadow);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#222135ca 0%,#22213572 40%,transparent 77%),linear-gradient(180deg,#30263480,transparent 30%),url("art/village-dawn.png") 55% center / cover no-repeat}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(16px,4vw,36px) clamp(18px,6vw,88px);letter-spacing:.08em;font-size:.86rem}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:2px solid #ffdc9c;outline-offset:5px}
+main{align-self:center;max-width:760px;margin:0 clamp(18px,8vw,115px) 13vh;text-shadow:0 2px 20px #211b32}
+.chapter{font-size:.92rem;letter-spacing:.25em;color:#ffddbb}
+h1{font:600 clamp(3.4rem,10vw,8rem)/1.07 "Songti SC",SimSun,serif;letter-spacing:.09em;margin:.12em 0}
+main p:last-child{margin:1rem 0 0}
+
+body{isolation:isolate}
+[hidden]{display:none!important}
+.desk-card button{border:1px solid currentColor;border-radius:.3rem;font:inherit;padding:.45rem .8rem;cursor:pointer}
+.village-desk{align-self:start;max-width:none;width:min(1440px,96%);margin:0 auto 2rem;text-shadow:none}
+.desk-heading{display:flex;justify-content:flex-end;margin-bottom:.75rem}
+.desk-heading p{margin:0;white-space:nowrap}
+#desk-finished{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,25%);align-items:start;gap:1rem}
+.desk-map{position:relative;margin:0;overflow:hidden;border-radius:.35rem;background:#efdfce;isolation:isolate;container-type:inline-size}
+.desk-map img{display:block;width:100%;height:auto}
+.map-venue-label{
+  position:absolute;white-space:nowrap;pointer-events:none;
+  color:#251c1b;background:#f7ecd5;border:1px solid #675344;border-radius:.5em .4em .45em .35em;
+  padding:.09em .36em;font:650 1.65cqw/1.05 "Songti SC",SimSun,serif;
+}
+.map-venue-label::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  background-image:url("art/venue-map.png");background-repeat:no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),
+    linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect;
+}
+.map-venue-label--defense{left:25%;top:34.1%}
+.map-venue-label--defense::before{
+  left:-1.25cqw;top:-2.3cqw;width:14.5cqw;height:5.7cqw;
+  background-size:689.655% 1169.591%;background-position:60% 86%;
+}
+.map-venue-label--south{left:43.1%;top:74%}
+.map-venue-label--south::before{
+  left:-.8cqw;top:-2.7cqw;width:16.5cqw;height:6.4cqw;
+  background-size:606.061% 1041.667%;background-position:58% 88%;
+}
+.map-venue-label{isolation:isolate;background:none}
+.map-venue-label::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#f7ecd5}
+.desk-map svg,#venue-pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#route-line{fill:none;stroke:#9c452f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 1px 2px #fff3da);stroke-dasharray:1;animation:draw-route 1s ease-out both}
+@keyframes draw-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.venue-pin{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;display:grid;place-items:center;width:32px;height:32px;padding:0;pointer-events:auto;cursor:pointer}
+.venue-pin::before{content:"";width:11px;height:11px;border:2px solid #fff4e3;border-radius:50%;background:#81482f;box-shadow:0 0 0 1px #754b3a}
+.venue-pin:hover::before,.venue-pin:focus-visible::before{background:#4b476d;scale:1.35}
+.venue-pin.correct::before{background:#29664e;scale:1.45}
+.venue-pin.incorrect::before{background:#ad3338;scale:1.3}
+.desk-card{color:#372a35;background:#fff2df;padding:clamp(.85rem,2vw,1.35rem);border-radius:.35rem;box-shadow:0 .6rem 2rem #211b3288}
+.desk-card h2,.desk-card h3,.desk-card p{margin:.35rem 0 .65rem}
+.desk-card button{color:#fff3df;background:#684038}
+.desk-label,#route-card small{color:#805d4f;font-size:.85rem}
+#route-card,#reward-card{border-top:1px solid #c9ab94;padding-top:.45rem;margin-top:.7rem}
+#reward-image{display:block;width:90px;height:90px;object-fit:contain;margin:.2rem 0 .65rem}
+#desk-feedback:empty{display:none}
+@media(max-width:760px){.desk-grid{grid-template-columns:1fr}.desk-card{grid-row:1}.venue-pin{width:24px;height:24px}.venue-pin::before{width:8px;height:8px}}
+@media(prefers-reduced-motion:reduce){#route-line{animation:none}}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三章 · 看台上的巴黎</title>
+<link rel="stylesheet" href="../chapter.css">
+<link rel="stylesheet" href="spectator.css">
+<script defer src="../passport.js"></script>
+<script defer src="events.js"></script>
+<script defer src="spectator.js"></script>
+<script defer src="../chapter.js"></script>
+<link rel="stylesheet" href="../../olympedia-credit.css"></head>
+<body>
+<header><a href="../olympic-village/index.html">← 奥运村</a><a href="../../index.html">五环之外</a></header>
+<main>
+  <section id="gate">
+    <div class="scene gate-art" id="scan-scene">
+      <button id="phone" type="button" aria-label="将手机电子票靠近检票口" data-chapter-start>
+        <span class="phone-screen"><small>PARIS 2024</small><strong id="ticket-sport"></strong><span class="scan-code" aria-hidden="true"></span></span>
+      </button>
+      <div class="reader" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="scene-caption"><p id="venue"></p><p id="scan-status" role="status">点击手机亮票，完成检票</p></div>
+  </section>
+  <section id="stands" hidden>
+    <div class="scene stands-art" id="competition">
+      <video id="event-film" width="768" height="512" playsinline preload="metadata" hidden></video>
+    </div>
+    <div class="scene-caption">
+      <small>水彩比赛演绎</small>
+      <h2 id="sport" tabindex="-1"></h2>
+      <p id="play-caption" role="status"></p>
+      <button id="play" type="button">开始观赛</button>
+      <button id="replay" type="button" hidden></button>
+      <button id="cheer" type="button" hidden>为中国队加油</button>
+      <img id="cheer-pin" src="../../pin/spectator-team-china.png" alt="中国队加油熊猫" hidden>
+      <button id="collect" type="button" hidden>收藏纪念票</button>
+      <p id="replay-note" hidden></p>
+    </div>
+  </section>
+  <details id="gym-rules" class="scene-caption scoring-rules" hidden>
+    <summary>巴黎 2024｜女子自由体操评分规则</summary>
+    <div class="scoring-rules-content">
+      <p class="scoring-formula">成套总分 = D 分（难度）＋ E 分（完成）− 适用罚分</p>
+      <dl>
+        <dt>D 分｜成套做了什么</dt>
+        <dd>最多计入难度最高的八个动作，含结束动作。其中至少三个舞蹈动作、三个技巧动作，其余两个可来自任一类。动作难度值、成套要求、符合规定的连接和适用加分一起计入 D 分。</dd>
+        <dd>自由体操符合 D 组条件的 D 级或以上结束动作可加 0.20 分，末个技巧串须无跌倒。四项成套要求各值 0.50 分，共 2.00 分：包含一项达到规定开度的舞蹈连接；有纵轴转体至少 360° 的空翻；有绕横轴翻腾两周的空翻；有向前和向后的空翻。后三项必须在技巧串中完成。</dd>
+        <dt>E 分｜动作完成得怎样</dt>
+        <dd>从 10.00 分扣除动作完成和艺术表现的失误。完成评估看腾空、身体姿态、落地等，艺术表现也看动作编排、音乐与动作的配合。常见的小、中、大失误分别扣 0.10、0.30、0.50 分，跌倒扣 1.00 分。</dd>
+        <dt>罚分｜在 D 分与 E 分合计后扣除</dt>
+        <dd>例如一只手或脚触地出界扣 0.10 分，两只手、两只脚或其他身体部位触地出界扣 0.30 分。女子自由体操成套限时 90 秒，超时扣 0.10 分。</dd>
+      </dl>
+      <p>站内短片只有一个翻腾动作，亮分只练习 E 分里的可见失误，不计算整套动作的 D 分、艺术表现和比赛总分。</p>
+      <a href="https://www.gymnastics.sport/publicdir/rules/files/en_2022-2024%20WAG%20COP%20%28Mark-up%29.pdf#page=53" target="_blank" rel="noopener">国际体操联合会《2022–2024 女子竞技体操评分规则》§6–9、§13</a>
+    </div>
+  </details>
+  <details id="dive-rules" class="scene-caption scoring-rules" hidden>
+    <summary>巴黎 2024｜跳水评分规则</summary>
+    <div class="scoring-rules-content">
+      <p class="scoring-formula">单人单跳得分 = 保留的三个评委分数之和 × 难度系数</p>
+      <dl>
+        <dt>完成分｜每位评委打 0–10 分，每档 0.5 分</dt>
+        <dd>巴黎周期用这一组区间：极佳 10，很好 8.5–9.5，良好 7–8，合格 5–6.5，有欠缺 2.5–4.5，明显欠缺 0.5–2，动作失败 0。</dd>
+        <dd>综合看起始姿态与助跑（如有）、起跳、空中动作和入水。走到起始位置的过程、动作难度及入水后的水下动作均不计入这一项完成评分。</dd>
+        <dt>单人｜七位评委合分</dt>
+        <dd>去掉两个最高分和两个最低分，保留中间三分。难度系数按申报动作和对应的规则表确定。各跳得分相加，得到本轮总分。</dd>
+        <dt>双人｜十一位评委分别评动作与同步</dt>
+        <dd>两名选手各有三位评委评动作完成，另外五位评同步。每组分别去掉一个最高和一个最低分，留下两个个人完成分和三个同步分。五分相加后乘 3/5，再乘难度系数。</dd>
+        <dd>同步看的包括起跳、空中动作的时机、入水角度和同时性，以及两人入水点距板台的距离是否相近。</dd>
+      </dl>
+      <p>站内模拟单人七评委合分。规则书 §7.8 的算例保留三个 7.5 分，乘难度系数 2.0，得 45.0 分。这是规则书算例，与巴黎赛果无关。</p>
+      <a href="https://resources.fina.org/fina/document/2024/07/01/e07f560c-9edf-4eb4-b362-c65e59a9a04b/Competition-Regulations-version-1st-July-2024-_publishing_V1.pdf#page=140" target="_blank" rel="noopener">World Aquatics《竞赛规则》2024 年 7 月 1 日版，跳水 §7–8</a>
+    </div>
+  </details>
+  <section id="gym-score" class="scene-caption gym-score" aria-labelledby="gym-score-title" hidden>
+    <h2 id="gym-score-title" tabindex="-1">自由体操评委体验</h2>
+    <p>从 10.00 分起评，选出你看到的失误。拿不准落地时，可以先点「慢看落地」。</p>
+    <form id="gym-score-form">
+      <div class="gym-score-grid">
+        <label>空翻高度<small>观察空翻是否有足够腾空</small>
+          <select name="height" required>
+            <option value="">选择观察结果</option><option value="0">未见失误 · 0.00</option>
+            <option value="10">轻微不足 · −0.10</option><option value="30">明显不足 · −0.30</option>
+          </select>
+        </label>
+        <label>团身姿态<small>观察髋、膝是否充分屈曲</small>
+          <select name="tuck" required>
+            <option value="">选择观察结果</option><option value="0">未见失误 · 0.00</option>
+            <option value="10">团身不够准确 · −0.10</option><option value="30">团身明显松散 · −0.30</option>
+          </select>
+        </label>
+        <label>落地<small>选出最明显的一项落地失误</small>
+          <select name="landing" required>
+            <option value="">选择观察结果</option><option value="0">站稳 · 0.00</option>
+            <option value="10">额外小步或轻跳 · −0.10</option>
+            <option value="30">大步或大跳 · −0.30</option>
+            <option value="50">深蹲落地 · −0.50</option>
+            <option value="100">跌倒 · −1.00</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit">亮分</button>
+      <p id="gym-score-result" class="gym-score-result" role="status"></p>
+      <p id="gym-score-reaction" class="judge-reaction" hidden></p>
+    </form>
+  </section>
+  <section id="dive-score" class="scene-caption gym-score" aria-labelledby="dive-score-title" hidden>
+    <h2 id="dive-score-title" tabindex="-1">跳水评委体验</h2>
+    <p>观察起始姿态与起跳、空中动作和入水。综合动作技术与完成质量，给出一项 0–10 分的完成分，最小刻度 0.5 分。</p>
+    <p>合分练习借用 2024 年官方规则 §7.8 的算例。其他六个评分与难度系数 2.0 来自该算例，你替换其中一位评委的 7.5 分。</p>
+    <form id="dive-score-form">
+      <div class="gym-score-grid"><label>你的完成分
+        <select name="award" required><option value="">选分数</option></select>
+      </label></div>
+      <button type="submit">亮分</button>
+    </form>
+    <div id="dive-panel-scores" class="judge-awards" aria-label="七位评委的分数" hidden></div>
+    <p id="dive-score-result" class="gym-score-result" role="status"></p>
+    <p id="dive-score-reaction" class="judge-reaction" hidden></p>
+  </section>
+  <a id="next-chapter" class="next-chapter" href="../exhibition/index.html" hidden>
+    <span><small>第四章</small><strong>进入巴黎奥运展馆</strong></span>
+    <span class="next-chapter-arrow" aria-hidden="true">→</span>
+  </a>
+  <section id="keepsake" class="scene-caption" hidden>
+    <h2 tabindex="-1" id="keepsake-title">纪念票已收入护照</h2>
+    <div class="paper-ticket" id="paper-ticket" role="img"></div>
+    <p><a href="../../index.html">回首页看护照 ↗</a> <a href="../olympic-village/index.html">回奥运村 ↗</a></p>
+  </section>
+</main>
+<dialog class="chapter-curtain" aria-labelledby="spectator-title">
+  <div><p>第三章</p><h1 id="spectator-title">看台上的巴黎</h1><button type="button">点击进入</button></div>
+</dialog>
+<footer class="olympedia-footer"><p class="olympedia-credit" data-site-no-translate><span lang="zh-CN">奥运统计与赛事记录参考 </span><span lang="en">Olympic statistics and results reference: </span><a href="https://www.olympedia.org/" target="_blank" rel="noopener">Olympedia</a></p></footer>
+</body>
+</html>

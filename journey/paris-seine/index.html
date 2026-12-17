@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塞纳河之夜 · 五环之外</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="seine.css">
+<link rel="stylesheet" href="../chapter.css">
+<script defer src="../../three.min.js"></script>
+<script defer src="water.js"></script>
+<script defer src="../passport.js"></script>
+<script defer src="seine.js"></script>
+<script defer src="../chapter.js"></script>
+<link rel="stylesheet" href="../../olympedia-credit.css"></head>
+<body>
+<div class="stage" id="stage">
+  <div class="river-art" aria-hidden="true"></div>
+  <div id="water" aria-hidden="true"></div>
+  <div class="boat" aria-hidden="true"><div class="wake"></div><div class="hull"></div></div>
+  <a id="enter-village" href="../olympic-village/index.html" hidden>进入奥运村 <span aria-hidden="true">→</span></a>
+  <button id="bubble" type="button" aria-haspopup="dialog" hidden><span>观看节目</span></button>
+</div>
+<header><a href="../../index.html">← 五环之外</a><span>巴黎 · 2024</span></header>
+<main>
+  <h1>塞纳河之夜</h1>
+  <p id="hint" role="status">轻划水面，唤出节目剪影。</p>
+  <button id="touch-water" type="button" data-chapter-start>轻触水面</button>
+</main>
+<dialog id="program" aria-labelledby="chapter">
+  <article>
+    <div class="program-art"><img id="program-image" alt=""></div>
+    <section>
+      <p id="place"></p>
+      <h2 id="chapter"></h2>
+      <p id="description"></p>
+      <a id="source" target="_blank" rel="noopener">查看节目史料 ↗</a>
+      <form method="dialog"><button id="return" type="submit">回到塞纳河 →</button></form>
+    </section>
+  </article>
+</dialog>
+<dialog class="chapter-curtain" aria-labelledby="seine-intro-title">
+  <div><p>第一章</p><h1 id="seine-intro-title">塞纳河之夜</h1><button type="button">点击进入</button></div>
+</dialog>
+<footer class="olympedia-footer"><p class="olympedia-credit" data-site-no-translate><span lang="zh-CN">奥运统计与赛事记录参考 </span><span lang="en">Olympic statistics and results reference: </span><a href="https://www.olympedia.org/" target="_blank" rel="noopener">Olympedia</a></p></footer>
+</body>
+</html>
+

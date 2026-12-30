@@ -25,7 +25,7 @@
   const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
   const format=value=>skating?value.toFixed(2):Math.floor(value/60)+":"+((value%60).toFixed(2)).padStart(5,"0");
   const action=(key,label,value="",description="")=>'<button type="button" data-action="'+key+'" data-value="'+value+'">'+label+(description?'<small>'+description+'</small>':'')+'</button>';
-  const source='<a href="'+config.source+'" target="_blank" rel="noopener noreferrer">查看当届赛果 ↗</a>';
+  const source='';
   let player=null, steps=[], energy=100, notice="", planned=null, started=0, frame=0, skatingMode="timed";
   const isDone=()=>steps.length===(skating?5:4);
   function result() {

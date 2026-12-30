@@ -87,7 +87,6 @@ if(location.hash && location.hash!=='#home') document.documentElement.classList.
       <p id="poster-reward-artist"></p>
       <p id="poster-reward-description"></p>
       <div id="poster-reward-palette" class="poster-reward-palette"></div>
-      <a id="poster-reward-source" target="_blank" rel="noopener">查看设计资料</a>
     </article>
   </div>
 </dialog>
@@ -117,7 +116,7 @@ if(location.hash && location.hash!=='#home') document.documentElement.classList.
   <a id="mascot-source" target="_blank" rel="noopener"></a>
 </dialog>
 <section id="ticket-gallery" hidden><div class="wrap"><h3>门票展厅</h3><div class="ticket-tools"><label>选择届次<select id="ticket-edition"></select></label><label>搜索票样<input id="ticket-search" type="search" placeholder="年份或原始图注"></label><p id="ticket-count" aria-live="polite"></p></div><div id="ticket-grid" class="ticket-grid"></div><button id="ticket-more" type="button">加载更多</button></div></section>
-<dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title"><form method="dialog"><button>关闭</button></form><h3 id="ticket-dialog-title"></h3><div id="ticket-image"></div><p id="ticket-caption" data-site-no-translate></p><p id="ticket-note"></p><a id="ticket-source" target="_blank" rel="noopener">查看图档出处</a></dialog>
+<dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title"><form method="dialog"><button>关闭</button></form><h3 id="ticket-dialog-title"></h3><div id="ticket-image"></div><p id="ticket-caption" data-site-no-translate></p><p id="ticket-note"></p><span id="ticket-source"></span></dialog>
 <div id="poster-exhibition"><section class="art-section" id="art-gallery"><div class="art-gallery-heading"><div class="art-gallery-intro"><p class="art-kicker">海报展厅</p><h3>从雅典走到米兰-科尔蒂纳</h3><p>沿年份自由参观，或沿一种视觉语言走进不同城市。点击主图，可看原始海报、出处和同届补充海报。</p>
 </div><section class="art-section" id="art-spectrum"><h3 class="spectrum-heading">奥运色谱</h3><p>各届海报以竖向色带横向排列，点击可查看原始色值与像素占比。</p><div id="art-timeline" class="art-timeline" aria-label="按届次排列的奥运色谱"></div><div id="art-palette" aria-live="polite"></div><details><summary>如何提取色彩？</summary><p>原 PDF 海报的色谱在检测并裁去外侧留白后计算。补充海报对整张数字图像缩图取样，并将像素量化为至多六组。色值来自数字图像，原印刷品的颜色可能有差异。</p></details></section></div><div class="art-actions" id="art-themes" aria-label="策展路线"></div><p id="art-theme-note"></p>
 <div class="art-controls"><label>检索 <input type="search" id="art-search" placeholder="年份、城市或作者"></label><label>排序 <select id="art-sort"><option value="asc">最早优先</option><option value="desc">最近优先</option></select></label></div>

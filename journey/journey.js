@@ -11,7 +11,7 @@
   const e=()=>editions[state.edition];
   const record=()=>state.records[state.edition]??=(fresh());
   const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}};
-  const source=(url,label="查看史料")=>'<a href="'+url.replaceAll("&","&amp;")+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
+  const source=()=> '';
   const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
   const btn=(action,label,{value="",desc="",primary=false,disabled=false}={})=>
     '<button type="button" data-action="'+action+'" data-value="'+value+'" '+(primary?'class="primary" ':'')+(disabled?'disabled ':'')+'>'+label+(desc?'<small>'+desc+'</small>':'')+'</button>';

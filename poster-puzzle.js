@@ -113,9 +113,6 @@
     }));
     palette.hidden = !colors.length;
     palette.setAttribute('aria-label', '馆藏海报主要色彩');
-    const link = reward.querySelector('#poster-reward-source');
-    link.hidden = !source;
-    if (source) link.href = source;
     preview.focus();
     reward.showModal();
     if (poster.id === '2024-paris') window.olympicPassport?.unlock('paris-poster-puzzle');

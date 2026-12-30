@@ -7,10 +7,24 @@
   }
   function clean(root) {
     if (root.nodeType !== 1 && root.nodeType !== 9) return;
-    const links = [...root.querySelectorAll('a[href]')];
-    if (root.matches?.('a[href]')) links.push(root);
+    const links = [...root.querySelectorAll('a')];
+    if (root.matches?.('a')) links.push(root);
     for (const a of links) {
+      if (/^查看(?:资料|史料|设计资料|图档出处|海报资料来源|当届赛果|来源)/.test(a.textContent.trim())) {
+        a.hidden = true;
+        a.style.setProperty('display', 'none', 'important');
+        a.removeAttribute('href');
+        a.removeAttribute('target');
+        continue;
+      }
       if (!external(a.getAttribute('href'))) continue;
+      if (a.textContent.includes('↗') || /^(?:Olympedia 档案|打开 ArcGIS 在线地图)/.test(a.textContent.trim())) {
+        a.hidden = true;
+        a.style.setProperty('display', 'none', 'important');
+        a.removeAttribute('href');
+        a.removeAttribute('target');
+        continue;
+      }
       if (a.textContent.trim().includes('查看史料')) { a.remove(); continue; }
       a.removeAttribute('href');
       a.removeAttribute('target');

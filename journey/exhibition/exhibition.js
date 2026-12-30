@@ -125,9 +125,6 @@
     }
   ];
   const image = document.getElementById('exhibit-photo');
-  const source = document.getElementById('exhibit-source');
-  const photoSource = document.getElementById('exhibit-photo-source');
-  const reportImage = document.getElementById('exhibit-report-image');
   const gallery = document.getElementById('exhibit-gallery');
   const favoriteButton = document.getElementById('favorite-exhibit');
   const favoriteStatus = document.getElementById('favorite-exhibit-status');
@@ -165,22 +162,13 @@
     document.getElementById('exhibit-title').textContent = exhibit.title;
     document.getElementById('exhibit-kind').textContent = exhibit.kind;
     document.getElementById('exhibit-description').textContent = exhibit.description;
+    const credit = document.getElementById('exhibit-credit');
+    credit.hidden = !exhibit.credit;
+    credit.textContent = exhibit.credit ? '图片来源 · ' + exhibit.credit : '';
     image.hidden = !exhibit.photo;
     if (exhibit.photo) {
       image.src = photoURL(exhibit.photo);
       image.alt = exhibit.title;
-    }
-    source.hidden = !exhibit.source;
-    if (exhibit.source) source.href = exhibit.source;
-    photoSource.hidden = !exhibit.photoSource;
-    if (exhibit.photoSource) {
-      photoSource.href = exhibit.photoSource;
-      photoSource.textContent = exhibit.photo ? `图片来源 · ${exhibit.credit}` : exhibit.credit;
-    }
-    reportImage.hidden = !exhibit.reportImage;
-    if (exhibit.reportImage) {
-      reportImage.href = exhibit.reportImage;
-      reportImage.textContent = exhibit.reportLabel;
     }
     gallery.replaceChildren();
     gallery.hidden = !exhibit.gallery;
@@ -190,12 +178,7 @@
       photo.src=photoURL(path);
       photo.alt=caption.split(' · ')[0];
       const credit=document.createElement('figcaption');
-      const link=document.createElement('a');
-      link.href=source;
-      link.target='_blank';
-      link.rel='noopener';
-      link.textContent=caption;
-      credit.append(link);
+      credit.textContent=caption;
       figure.append(photo,credit);
       gallery.append(figure);
     }

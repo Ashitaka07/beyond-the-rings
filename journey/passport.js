@@ -205,10 +205,10 @@
   const archiveIds = new Set([...archive.map(([id]) => id), 'pictogram-pair', 'paris-poster-puzzle']);
   const badgeIds = new Set(sports.map(([id]) => id));
   const categories = [
-    ['巴黎奥运旅程', entry => travelIds.has(entry.id) || Boolean(entry.ticket)],
-    ['奥运村问路徽章', entry => badgeIds.has(entry.id)],
     ['档案馆探索', entry => archiveIds.has(entry.id)],
-    ['奥运历史发现', entry => !travelIds.has(entry.id) && Boolean(discoveries[entry.id]) && !archiveIds.has(entry.id)]
+    ['奥运历史发现', entry => !travelIds.has(entry.id) && Boolean(discoveries[entry.id]) && !archiveIds.has(entry.id)],
+    ['巴黎奥运旅程', entry => travelIds.has(entry.id) || Boolean(entry.ticket)],
+    ['奥运村问路徽章', entry => badgeIds.has(entry.id)]
   ];
   const earned = new Set();
   const notices = [];

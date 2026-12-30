@@ -1,5 +1,6 @@
 #archive-hall,#the-art .art-cover,#ticket-gallery{--paper:#f5f2e9;--ink:#172425;--accent:#a33221}
 #archive-hall{background:var(--paper);color:var(--ink);padding:clamp(22px,6vw,88px) 0}
+#archive-hall .archive-orbits{display:none}
 .archive-top{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;padding-block:16px}
 .archive-top a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .archive-head{display:grid;grid-template-columns:1fr minmax(150px,30%);gap:22px;align-items:end;border-bottom:1px solid;padding:26px 0}
@@ -13,9 +14,16 @@
 .archive-tile small{font:600 .85rem ui-monospace,monospace}.archive-tile strong{font:750 clamp(1.3rem,3vw,2.4rem)/1.2 system-ui;align-self:end}
 .archive-tile span{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
 #the-art .art-cover{background:var(--ink);color:var(--paper)}
-.gallery-nav{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d9cebb;border:1px solid #d9cebb;margin-block:16px}
-.gallery-nav a{background:#f5f2e9;color:#172425;text-decoration:none;padding:17px;font-weight:700}
-.gallery-nav a[aria-current=page]{background:#a33221;color:white}
+.gallery-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:20px}
+.gallery-nav a{position:relative;display:grid;place-items:center;min-height:76px;background:linear-gradient(145deg,#fffaf0,#eadfce);color:#172425;text-decoration:none;padding:14px;border:1px solid #cdbda4;border-radius:14px;font-weight:750;box-shadow:0 5px 0 #d8c8b2;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.gallery-nav a::after{content:'进入展厅';display:block;margin-top:3px;font-size:.72rem;font-weight:500;letter-spacing:.12em;color:#806f5d}
+.gallery-nav a:hover,.gallery-nav a:focus-visible{transform:translateY(-3px);box-shadow:0 8px 0 #d8c8b2;background:#fffdf8}
+.gallery-nav a[aria-current=page]{background:#a33221;color:white;border-color:#7e281d;box-shadow:0 5px 0 #692219}
+.gallery-nav a[aria-current=page]::after{color:#f8ded4}
+.gallery-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.gallery-nav a{min-height:0;padding:6px 10px;border-radius:8px;box-shadow:none}
+.gallery-nav a::after{content:'↓';display:inline;margin:0;letter-spacing:0;font-size:1rem;color:inherit}
+@media(max-width:620px){.gallery-nav{grid-template-columns:1fr}}
 #ticket-gallery{padding:24px 0 64px;color:var(--ink)}
 #ticket-gallery h3{margin:0;font-size:clamp(2rem,4vw,3rem)}
 .ticket-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0}

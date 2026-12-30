@@ -57,7 +57,6 @@
     get('chapter').textContent=title;
     get('place').textContent=place;
     get('description').textContent=story;
-    get('source').href=source;
     image.src='art/'+pictures[index]+'.png';
     image.alt=title+'水彩插画';
     if(!reduce){

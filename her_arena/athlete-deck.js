@@ -123,26 +123,26 @@
     const section = element('section', '', null, 'athlete-deck');
     section.dataset.deck = theme;
     section.id = theme === 'women' ? 'athlete-cards' : theme + '-cards';
-    const copy = element('div', '', section, 'athlete-deck-copy');
-    element('h2', title, copy);
-    element('p', intro, copy);
-    const controls = element('div', '', copy, 'athlete-deck-controls');
+    const controls = element('div', '', section, 'athlete-deck-controls');
     const draw = element('button', '抽一张', controls);
     const flip = element('button', '翻到背面', controls);
     draw.type = flip.type = 'button';
     flip.hidden = true;
     flip.setAttribute('aria-pressed', 'false');
-    const status = element('p', '', copy, 'athlete-deck-status');
+    const status = element('p', '', section, 'athlete-deck-status');
     status.setAttribute('aria-live', 'polite');
     const stage = element('div', '', section, 'athlete-deck-stage');
-    const placeholder = element('button', '抽牌', stage, 'athlete-deck-placeholder');
+    const placeholder = element('button', '奥运小知识', stage, 'athlete-deck-placeholder');
     placeholder.type = 'button';
     placeholder.addEventListener('click', () => next(true));
     const card = element('div', '', stage, 'athlete-deck-card');
     card.hidden = true;
     const front = element('div', '', card, 'athlete-deck-face athlete-deck-front');
     const back = element('div', '', card, 'athlete-deck-face athlete-deck-back');
-    container.before(section);
+    section.append(stage, controls, status);
+    const photo = container.querySelector('.module-photo');
+    if (photo) photo.after(section);
+    else container.append(section);
 
     let current;
     let shown = 0;
@@ -192,14 +192,6 @@
       element('p', athlete.story, back);
       const clue = window.olympicPassport?.discoveryButton(athlete.id);
       if (clue) back.append(clue);
-      const sources = element('p', '', back, 'athlete-deck-sources');
-      link('竞赛史料', athlete.source, sources);
-      sources.append(' · ');
-      link(athlete.credit, imageSource, sources);
-      if (athlete.license) {
-        sources.append(' · ');
-        link(...athlete.license, sources);
-      }
       placeholder.hidden = true;
       card.hidden = false;
       flip.hidden = false;

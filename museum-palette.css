@@ -56,6 +56,20 @@ body.museum .module-mast nav a{
   line-height:1.55;
   padding-inline:.5rem;
 }
+
+/* Five equally sized exhibition tabs on every module page. */
+body.museum .module-mast nav.module-switch{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  width:var(--exhibition-width);gap:0;overflow:visible;
+}
+body.museum .module-mast nav.module-switch a{
+  min-width:0;margin:0!important;border:0!important;border-bottom:2px solid transparent!important;
+  padding:.6rem .25rem;display:flex;align-items:center;justify-content:center;text-align:center;
+  white-space:normal;line-height:1.4;
+}
+body.museum .module-mast nav.module-switch a[aria-current=page]{
+  background:#fff!important;border-bottom-color:currentColor!important;
+}
 body.museum :is(.body-cover,.art-cover),
 body.museum.module-nations .hero{padding-block:0}
 body.museum :is(#her-arena.wrap,#the-body .wrap,#the-art .wrap,.module-chapters.wrap),
@@ -188,6 +202,79 @@ body.museum #the-art :is(.year-controls button,.year-image):is(:hover,:focus-vis
   outline-offset:2px;
 }
 
+#the-art #art-spectrum .spectrum-heading{
+  font-size:clamp(2rem,3.5vw,3.25rem);
+  margin:0 0 .15em;
+}
+#the-art #art-timeline{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(76px,1fr));
+  gap:16px 10px;
+  overflow:visible;
+  padding:0;
+  align-items:start;
+}
+#the-art .spectrum-year{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+#the-art .spectrum-tracks{
+  display:flex;
+  flex-direction:row;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+}
+#the-art .spectrum-track{
+  width:24px;
+  height:110px;
+  min-height:0;
+  padding:0;
+  border-radius:3px;
+  flex:0 1 24px;
+}
+#the-art #art-timeline{
+  display:flex;
+  flex-flow:row nowrap;
+  gap:3px;
+  align-items:center;
+}
+#the-art #art-timeline .spectrum-year,
+#the-art #art-timeline .spectrum-tracks{display:contents}
+#the-art #art-timeline .spectrum-year>strong{display:none}
+#the-art #art-timeline .spectrum-track{
+  flex:1 1 0;
+  width:0;
+  min-width:0;
+  height:330px;
+  border-radius:999px;
+}
+
+#the-art .art-gallery-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,36%);
+  gap:clamp(20px,3vw,48px);
+  align-items:start;
+  margin-bottom:1.25rem;
+}
+#the-art #art-spectrum{
+  padding:0;
+  border:0;
+  min-width:0;
+}
+#the-art #art-spectrum .spectrum-heading{
+  font-size:clamp(1.4rem,2vw,2rem);
+}
+#the-art #art-spectrum #art-timeline{gap:2px;margin:10px 0}
+#the-art #art-spectrum .spectrum-track{height:140px}
+#the-art #art-spectrum>p{font-size:.85rem;margin:.3rem 0}
+#the-art #art-spectrum details{font-size:.85rem}
+@media(max-width:800px){
+  #the-art .art-gallery-heading{grid-template-columns:1fr}
+}
+
 #the-art .gallery-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
 #mascot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 #mascot-image img{display:block;max-width:100%;max-height:62vh;margin:auto;object-fit:contain}
@@ -235,3 +322,38 @@ body.museum :is(#her-arena,#the-body,#the-art) > .module-lead:not(.wrap){width:1
     grid-template-columns:1fr;
   }
 }
+
+body.museum .module-mast{background:#f4efe6}
+body.museum .module-mast nav.module-switch{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:0!important;
+  width:var(--exhibition-width)!important;
+  margin-inline:auto!important;
+}
+body.museum .module-mast nav.module-switch a{
+  min-width:0;
+  margin:0!important;
+  border:0!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:0!important;
+  padding:.65rem .25rem!important;
+  background:transparent!important;
+  color:#302b35;
+  text-align:center;
+  white-space:normal;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+body.museum .module-mast nav.module-switch a[aria-current=page]{
+  background:#fff!important;
+  color:var(--tab-accent,#365b77)!important;
+  border-bottom-color:currentColor!important;
+}
+.module-switch .theme-nations{--tab-accent:#225e83}
+.module-switch .theme-arena{--tab-accent:#67419b}
+.module-switch .theme-body{--tab-accent:#12685d}
+.module-switch .theme-sport{--tab-accent:#34343b}
+.module-switch .theme-art{--tab-accent:#8f393b}

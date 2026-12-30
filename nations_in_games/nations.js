@@ -124,16 +124,33 @@ function small(){
   get('small-results').innerHTML=table(['代表团','参赛人数','当届奖牌','首次获牌届次'],list.map(([c,[p]])=>
     [profileButton(c,e),n(p),n(totals(e,c)?.[3]),esc(game(firstMedal.get(c))) ]));
 }
+const searchText=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+function nearWord(query,word){
+  if(word.includes(query))return true;
+  if(query.length<4||Math.abs(query.length-word.length)>2)return false;
+  let previous=Array.from({length:word.length+1},(_,i)=>i);
+  for(let i=1;i<=query.length;i++){
+    const row=[i];
+    for(let j=1;j<=word.length;j++)
+      row[j]=Math.min(row[j-1]+1,previous[j]+1,previous[j-1]+Number(query[i-1]!==word[j-1]));
+    previous=row;
+  }
+  return previous[word.length]<=(query.length>=7?2:1);
+}
 function careers(){
-  const q=val('athlete-query').trim().toLowerCase();
-  const list=cross.filter(([id,name,records])=>id.includes(q)||name.toLowerCase().includes(q)||
-    records.some(([,code])=>named(code).toLowerCase().includes(q)));
+  const tokens=searchText(val('athlete-query')).split(/\s+/).filter(Boolean);
+  const list=cross.filter(([,name,records])=>{
+    if(!tokens.length)return true;
+    const fields=searchText(name+' '+records.map(([,code])=>named(code)).join(' '));
+    const words=fields.split(/[\s·,./-]+/).filter(Boolean);
+    return tokens.every(q=>fields.includes(q)||words.some(word=>nearWord(q,word)));
+  });
   const size=20;
   get('cross-count').textContent=`${n(list.length)} 条 · 第 ${careerPage+1} / ${Math.max(1,Math.ceil(list.length/size))} 页`;
   get('prev').disabled=careerPage===0;
   get('next').disabled=(careerPage+1)*size>=list.length;
-  get('cross-results').innerHTML=table(['运动员','原始 ID','履历'],list.slice(careerPage*size,(careerPage+1)*size).map(([id,name,records])=>[
-    esc(name),esc(id),records.map(([gid,code])=>esc(game(byId.get(gid))+' — '+named(code))).join('<br>')
+  get('cross-results').innerHTML=table(['运动员','履历'],list.slice(careerPage*size,(careerPage+1)*size).map(([,name,records])=>[
+    esc(name),records.map(([gid,code])=>esc(game(byId.get(gid))+' — '+named(code))).join('<br>')
   ]));
 }
 opt('noc',Object.keys(names).sort(codeSort),named,x=>x,'CHN');

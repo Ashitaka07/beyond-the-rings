@@ -192,7 +192,7 @@
   };
   const discoveryEntries = Object.entries(discoveries).filter(([id]) => id !== 'olympic-double')
     .map(([id, discovery]) => ({ ...discovery, id, description: discovery.clue }));
-  const entries = [opening, ...archive.map(([id, title, description, href], index) => ({
+  const entries = [opening, {id:'paris-2024-ticket', title:'巴黎奥运入场券', description:'打开巴黎 2024 夏奥会档案', ticket:'paris', image:'journey/spectator/art/tickets.png'}, ...archive.map(([id, title, description, href], index) => ({
     id, title, description, href, index, image: 'journey/art/archive-achievements.png'
   })), ...discoveryEntries, ...sports.map(([id, title]) => ({
     id, title, description: '完成' + title + '指路', image: 'pin/' + id + '.png'
@@ -201,7 +201,7 @@
     image: 'journey/spectator/art/tickets.png', ticket: event
   }))];
   const known = new Set(entries.map(entry => entry.id));
-  const travelIds = new Set([opening.id, 'judge-experience', 'favorite-exhibit', 'torch-lit', 'spectator-double-ticket']);
+  const travelIds = new Set([opening.id, 'paris-2024-ticket', 'judge-experience', 'favorite-exhibit', 'torch-lit', 'spectator-double-ticket']);
   const archiveIds = new Set([...archive.map(([id]) => id), 'pictogram-pair', 'paris-poster-puzzle']);
   const badgeIds = new Set(sports.map(([id]) => id));
   const categories = [
@@ -224,8 +224,9 @@
     }
     function nextNotice() {
       const title = notices.shift();
-      (document.querySelector('dialog[open]') || document.body).append(toast);
-      toast.textContent = title ? '解锁了「' + title + '」成就' : '';
+      const dialogs = document.querySelectorAll('dialog[open]');
+      (dialogs[dialogs.length - 1] || document.body).append(toast);
+      toast.textContent = title === '巴黎奥运入场券' ? '恭喜获得了一张巴黎奥运的入场券！' : title ? '解锁了「' + title + '」成就' : '';
       toastTimer = title ? setTimeout(nextNotice, 3300) : undefined;
     }
     nextNotice();
@@ -318,12 +319,6 @@
       try { sessionStorage.setItem(key + '.double', detail); } catch {}
     }
     card.append(story);
-    if (discovery.source) {
-      const source = document.createElement('a');
-      source.href = discovery.source;
-      source.textContent = '查看史料';
-      card.append(source);
-    }
     card.showModal();
   }
   window.olympicPassport = { read, unlock, recordView, discoveryButton };
@@ -339,9 +334,13 @@
     function makeCard(entry) {
       const card = document.createElement('li');
       card.className = unlocked.has(entry.id) ? 'earned' : 'locked';
-      const icon = document.createElement(!entry.icon && (entry.ticket || entry.href) ? 'span' : 'img');
+      const icon = document.createElement(entry.id !== 'paris-2024-ticket' && !entry.icon && (entry.ticket || entry.href) ? 'span' : 'img');
       const image = new URL(entry.icon || entry.image || '', root).href;
-      if (entry.icon) {
+      if (entry.id === 'paris-2024-ticket') {
+        icon.src = new URL('olympic-mascots/images/2024-82041367.jpg', root).href;
+        icon.alt = '巴黎奥运吉祥物弗里热';
+        icon.className = 'passport-mascot';
+      } else if (entry.icon) {
         icon.src = image;
         icon.alt = '';
         icon.className = 'passport-discovery-icon';
@@ -364,11 +363,24 @@
         icon.alt = '';
       }
       const title = document.createElement('strong');
+      const destinations = {
+        opening:'journey/paris-seine/index.html',
+        'paris-2024-ticket':'olympic-world-map/index.html?edition=2024-paris',
+        'olympic-double':'index.html#body-match'
+      };
+      const destination = entry.href || destinations[entry.id] ||
+        (entry.ticket ? 'journey/spectator/index.html?event=' + entry.ticket :
+          sports.some(([id]) => id === entry.id) ? 'journey/olympic-village/index.html?sport=' + entry.id : 'index.html#archive');
+      const link = document.createElement('a');
+      link.href = new URL(destination, root).href;
+      link.textContent = entry.title;
+      link.addEventListener('click', () => dialog.close());
+      title.append(link);
       if (unlocked.has(entry.id) && discoveries[entry.id]) {
         const view = document.createElement('button');
         view.type = 'button';
         view.className = 'archive-discovery';
-        view.textContent = entry.title;
+        view.textContent = '查看藏品';
         view.addEventListener('click', () => {
           let detail = '';
           if (entry.id === 'olympic-double') {
@@ -377,14 +389,6 @@
           openDiscovery(entry.id, detail);
         });
         title.append(view);
-      } else if (entry.href) {
-        const link = document.createElement('a');
-        link.href = new URL(entry.href, root).href;
-        link.textContent = entry.title;
-        link.addEventListener('click', () => dialog.close());
-        title.append(link);
-      } else {
-        title.textContent = entry.title;
       }
       const status = document.createElement('small');
       status.textContent = unlocked.has(entry.id) ? '已收录' : entry.description;

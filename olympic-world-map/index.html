@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>奥运世界地图 · 五环之外</title>
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="poster-back.css">
+  <link rel="stylesheet" href="light-map.css">
+  <script defer src="../site-entity-data.js"></script>
+  <script defer src="../world_in_motion/data/map-data.js"></script>
+  <script defer src="../world_in_motion/data/archive-data.js"></script>
+  <script defer src="poster-back.js"></script>
+  <script defer src="../journey/passport.js"></script>
+  <script defer src="map-data.js"></script>
+  <script defer src="../olympic-posters/olympic-posters/posters-data.js"></script>
+  <script defer src="map.js"></script>
+<link rel="stylesheet" href="../site-home-return.css"><script src="../site-local-links.js"></script></head>
+<body><nav class="site-home-return" aria-label="首页导航"><a href="../index.html#home" target="_top">← 返回首页</a></nav>
+  <main>
+    <header class="mast">
+      <div class="brand">◎ 五环之外 <span class="divider"></span> 世界地图档案</div>
+      <span class="edition-tag">OLYMPIC ATLAS</span>
+    </header>
+    <section class="intro" hidden>
+      <div class="stats"><div><strong id="host-count">—</strong><span>举办国家</span></div><div><strong id="edition-count">—</strong><span>海报档案</span></div></div>
+    </section>
+    <section class="atlas" aria-label="奥运举办国家地图">
+      <div class="map-top">
+        <span><i class="live-dot"></i> 全球举办地分布</span>
+        <div class="season-filter" aria-label="奥运类型">
+          <button data-season="all" aria-pressed="true">全部</button>
+          <button data-season="Summer" aria-pressed="false">夏奥会</button>
+          <button data-season="Winter" aria-pressed="false">冬奥会</button>
+        </div>
+      </div>
+      <div class="atlas-body">
+        <div class="map-stage">
+          <div class="world-canvas">
+            <svg id="world" viewBox="0 0 1100 550" role="group" aria-label="世界国家地图，选择高亮国家查看海报">
+              <g id="grid"></g><g id="land"></g><g id="markers"></g>
+            </svg>
+            <div id="poster-pins" class="poster-pins"></div>
+          </div>
+          <div class="map-controls" aria-label="地图缩放">
+            <button id="zoom-in" aria-label="放大地图">+</button>
+            <button id="zoom-out" aria-label="缩小地图">−</button>
+            <button id="reset" aria-label="重置地图">⌂</button>
+          </div>
+        </div>
+        <aside class="europe-panel" aria-label="欧洲局部放大地图">
+          <div class="inset-head"><div><p class="eyebrow">REGIONAL VIEW</p><h2>欧洲放大窗</h2></div>
+            <button id="focus-europe" title="在世界地图中放大欧洲">放大 ↗</button></div>
+          <svg id="europe-map" viewBox="523 49 106 86" role="group" aria-label="欧洲举办国家">
+            <g id="europe-land"></g><g id="europe-markers"></g>
+          </svg>
+          <div class="inset-selection"><label for="europe-country">查看国家</label><select id="europe-country"></select></div>
+          <div id="europe-posters" class="inset-posters"></div>
+        </aside>
+      </div>
+      <div class="map-bottom"><div class="legend"><span><i class="host-key"></i> 举办国家</span><span><i class="land-key"></i> 其他地区</span></div>
+      <span class="hint">点击海报查看档案 · 点击聚合标记放大 · 拖动地图可平移</span></div>
+      <div class="time-filter"><label for="year-start">起始年份 <select id="year-start"></select></label>
+        <span>—</span><label for="year-end">结束年份 <select id="year-end"></select></label>
+        <span id="filter-count" aria-live="polite"></span></div>
+    </section>
+    <section class="directory">
+      <div class="directory-head"><div><p class="eyebrow">COUNTRY INDEX</p><h2>国家索引</h2></div>
+      <label>查找国家 <input id="search" type="search" placeholder="输入国家名称"></label></div>
+      <div id="country-list" class="country-list"></div>
+    </section>
+    <footer>
+      <p>底图 · <span>Natural Earth 1:110m Admin 0 Countries</span> · 公共领域</p>
+      <p>海报 · <span>国际奥委会奥林匹克研究中心</span>及馆藏海报所附来源。国家按现今地理位置归类，历史政区以单届档案为准。边界沿用底图数据。</p>
+    </footer>
+  </main>
+  <dialog id="country-dialog" class="country-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">HOST COUNTRY</p><h2 id="country-title"></h2><p id="country-meta"></p></div>
+    <button class="close" data-close="country-dialog" aria-label="关闭国家档案">×</button></div>
+    <div id="country-posters" class="poster-grid"></div>
+  </dialog>
+  <dialog id="flip-dialog" class="flip-dialog">
+    <button class="close" data-close="flip-dialog" aria-label="关闭海报">×</button>
+    <div class="flip-card"><div class="flip-inner" id="flip-inner"></div></div>
+    <button class="primary" id="enter-edition" hidden>进入</button>
+  </dialog>
+  <dialog id="poster-dialog" class="poster-dialog">
+    <button class="close" data-close="poster-dialog" aria-label="关闭海报档案">×</button>
+    <div class="poster-detail">
+      <div class="poster-art"><img id="detail-image" alt=""></div>
+      <div class="detail-copy"><p class="eyebrow" id="detail-season"></p><h2 id="detail-title"></h2>
+        <p id="detail-artist" class="artist"></p><p id="detail-description"></p><p id="detail-context"></p>
+        <div id="detail-sources" class="sources"></div>
+        <button id="open-guide" class="primary">展开历届档案</button>
+      </div>
+    </div>
+    <section id="guide-panel" hidden><iframe id="guide-frame" title="单届奥运档案"></iframe></section>
+  </dialog>
+</body>
+</html>

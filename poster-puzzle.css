@@ -1,4 +1,7 @@
 #the-art:has(#poster-exhibition[hidden]) #poster-puzzle{display:none}
+#the-art .poster-puzzle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px)}
+#the-art .poster-puzzle>div{grid-column:1;grid-row:1}
+#the-art .poster-puzzle>figure{grid-column:2;grid-row:1;width:100%;max-width:none;justify-self:stretch}
 .poster-puzzle{width:min(1120px,92vw);display:grid;grid-template-columns:1fr minmax(0,340px);align-items:center;gap:clamp(1.4rem,6vw,5rem);margin:1.65rem auto 2.5rem;padding:clamp(1.25rem,4vw,3.5rem);border:1px solid #c6a4a2;border-radius:.5rem;background:radial-gradient(ellipse at 80% 0,#ebd8d2,transparent 72%),#f9f1e9;color:var(--module-accent,#8f393b)}
 .poster-puzzle h2{font-family:var(--museum-serif,serif);font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.2;margin:0 0 .8rem}
 .poster-puzzle-controls{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -32,3 +35,54 @@
 @keyframes poster-reward-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.poster-reward-layout{grid-template-columns:1fr}.poster-reward-layout>img{max-height:40vh}}
 @media(prefers-reduced-motion:reduce){.poster-puzzle-reward[open]{animation:none}}
+
+/* Title, exhibition photograph and puzzle share the hero equally. */
+#the-art .art-cover .art-hero-layout.module-lead{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center;
+  gap:clamp(20px,2.5vw,40px);
+}
+#the-art .art-hero-layout>.module-photo{margin:0!important;min-width:0}
+#the-art .art-hero-layout>#poster-puzzle{
+  display:flex;
+  flex-direction:column-reverse;
+  gap:.8rem;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  background:none;
+  border:0;
+  border-radius:0;
+}
+#the-art .art-hero-layout>#poster-puzzle>figure{width:100%;max-width:none}
+#the-art .art-hero-layout>#poster-puzzle h2{font-size:clamp(1.25rem,2vw,2rem)}
+#the-art .art-hero-layout>#poster-puzzle p{margin:.4rem 0}
+#the-art:has(#poster-exhibition[hidden]) #poster-puzzle{display:none!important}
+
+#the-art .art-hero-layout .gallery-nav a{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:.35em;
+  white-space:nowrap;
+}
+#the-art .art-hero-layout .gallery-nav a::after{
+  display:inline!important;
+  margin:0!important;
+}
+#the-art .art-hero-layout>#poster-puzzle>figure{
+  width:fit-content;
+  max-width:100%;
+  align-self:center;
+}
+#the-art .art-hero-layout #poster-puzzle .poster-puzzle-board{
+  width:auto;
+  height:260px;
+  max-width:100%;
+}
+#the-art .art-hero-layout>#poster-puzzle h2{
+  font-size:clamp(.95rem,1.2vw,1.2rem);
+}
+#poster-puzzle [role="status"]{display:none}

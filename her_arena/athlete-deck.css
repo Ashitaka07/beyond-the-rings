@@ -24,7 +24,46 @@
 .athlete-deck-back .athlete-deck-sources{margin:1rem 0 0;font-size:.75rem;color:#5d4766}
 @media(max-width:660px){.athlete-deck{grid-template-columns:1fr}.athlete-deck-stage{width:min(100%,345px);justify-self:center}}
 @media(prefers-reduced-motion:reduce){.athlete-deck-card{transition:none}}
+
+/* The card replaces the intro image and stays compact beside the module title. */
+.intro:has(.athlete-deck){grid-template-columns:1.15fr minmax(230px,.62fr);align-items:start}
+.intro:has(.athlete-deck)>.module-photo,#her-arena .intro>.module-photo{display:none!important}
+.intro:has(.athlete-deck) .athlete-deck{grid-column:2;grid-row:1;width:min(100%,285px);justify-self:end;grid-template-columns:1fr;margin:0;padding:1rem}
+#her-arena .intro>.athlete-deck{grid-column:2;grid-row:1;width:min(100%,285px);justify-self:end;grid-template-columns:1fr;margin:0;padding:1rem}
+.intro:has(.athlete-deck) .athlete-deck-stage{width:100%}
+.intro:has(.athlete-deck) .athlete-deck-placeholder,.intro:has(.athlete-deck) .athlete-deck-card{min-height:190px}
+@media(max-width:660px){.intro:has(.athlete-deck){grid-template-columns:1fr}.intro:has(.athlete-deck) .athlete-deck{grid-column:1;grid-row:auto;justify-self:start;width:min(100%,285px)}}
 .body-module .athlete-deck-back .archive-discovery{background:transparent;border:0;padding:0;color:#75462e}
+
+/* Compact card-only layout: the card replaces the hero image, with controls below. */
+.athlete-deck{grid-template-columns:1fr;gap:.9rem;width:min(100%,360px);padding:0;border:0;background:transparent;box-shadow:none}
+.athlete-deck-stage{order:1;width:100%}
+.athlete-deck-controls{order:2;justify-content:center}
+.athlete-deck-status{order:3;text-align:center;margin:0}
+.athlete-deck-placeholder,.athlete-deck-card{min-height:300px}
+.athlete-deck-front{min-height:300px;background:linear-gradient(145deg,#64458a 0%,#3a2550 78%);border-color:#d9c5e5;box-shadow:inset 0 0 0 6px #ffffff0d}
+.athlete-deck-front img{display:block;width:100%;height:235px;object-fit:contain;background:#29212e}
+.athlete-deck-caption{padding:1rem 1.15rem;background:linear-gradient(180deg,#3d2854,#302042)}
+.athlete-deck-caption h3{font-size:1.9rem;letter-spacing:.04em}
+.athlete-deck-placeholder{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d9b985;border-radius:1rem;background:radial-gradient(circle at 18% 18%,#fff8db 0 1px,transparent 2px),radial-gradient(circle at 74% 27%,#fff8db 0 1px,transparent 2px),radial-gradient(circle at 58% 78%,#fff8db 0 1px,transparent 2px),linear-gradient(145deg,#7750a0,#392451 72%);box-shadow:0 14px 26px #2a1d3630,inset 0 0 0 7px #ffffff12;color:#fff8e8;font-family:"Songti SC",SimSun,serif;font-size:1.65rem;letter-spacing:.12em}
+.athlete-deck-placeholder::before{content:'✦     ◇     ✦';position:absolute;inset:18% 10% auto;padding:1rem 0;border:1px solid #e9d29d;border-radius:50%;color:#f6dca1;font-size:1.05rem;letter-spacing:.32em;z-index:0}
+.athlete-deck-placeholder::after{content:'⌒  ·  ⌒';position:absolute;inset:auto -18% 12%;color:#e9c98d80;font-family:Georgia,serif;font-size:4.8rem;letter-spacing:.08em;transform:rotate(-13deg);z-index:0}
+.athlete-deck[data-deck=women] .athlete-deck-placeholder{--deck-tone:#7045a5;background:radial-gradient(ellipse at 30% 20%,#f7d8ff55,transparent 36%),linear-gradient(145deg,#7650a5,#322044)}
+.athlete-deck[data-deck=nations] .athlete-deck-placeholder{--deck-tone:#9a6a36;background:radial-gradient(ellipse at 70% 20%,#ffe9af55,transparent 35%),linear-gradient(145deg,#9b7040,#30251d)}
+.athlete-deck[data-deck=body] .athlete-deck-placeholder{--deck-tone:#267b68;background:radial-gradient(ellipse at 25% 25%,#baf3d655,transparent 36%),linear-gradient(145deg,#287c6c,#173832)}
+.module-lead:has(>.athlete-deck){display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(300px,.8fr);align-items:start;gap:clamp(2rem,6vw,6rem)}
+.module-lead:has(>.athlete-deck)>.athlete-deck{grid-column:2;grid-row:1;justify-self:end;margin:0;width:min(100%,360px)}
+@media(max-width:660px){.module-lead:has(>.athlete-deck){grid-template-columns:1fr;gap:1rem}.module-lead:has(>.athlete-deck)>.athlete-deck{grid-column:1;grid-row:auto;justify-self:start}}
+
+/* Three-column opening layout: title, source image, card. */
+.module-lead:has(>.module-photo + .athlete-deck){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(1rem,3vw,3rem)}
+.module-lead:has(>.module-photo + .athlete-deck)>.module-photo{grid-column:2;grid-row:1;margin:0;min-width:0}
+.module-lead:has(>.module-photo + .athlete-deck)>.athlete-deck{grid-column:3;grid-row:1;width:100%;max-width:none;justify-self:stretch;margin:0}
+.athlete-deck,.athlete-deck[data-deck=nations],.athlete-deck[data-deck=body]{border:0;background:transparent;box-shadow:none}
+.athlete-deck-placeholder{background:#67419b!important;border:0;box-shadow:none;color:#fff8ed;border-radius:1rem}
+.athlete-deck-placeholder::before,.athlete-deck-placeholder::after{display:none}
+.athlete-deck-controls button,.athlete-deck-placeholder{border-radius:999px}
+@media(max-width:760px){.module-lead:has(>.module-photo + .athlete-deck){grid-template-columns:1fr}.module-lead:has(>.module-photo + .athlete-deck)>:is(.module-photo,.athlete-deck){grid-column:1;grid-row:auto;width:min(100%,360px);justify-self:start}}
 
 .athlete-deck[data-deck]{--deck-tone:var(--module-accent,#67419b);border-color:color-mix(in srgb,var(--deck-tone) 40%,#f9f1e9);background:radial-gradient(ellipse at 80% 0,color-mix(in srgb,var(--deck-tone) 17%,#fff8ef),transparent 72%),#f9f1e9;color:var(--deck-tone)}
 .athlete-deck[data-deck=nations],.athlete-deck[data-deck=body]{width:min(1120px,92vw);margin:1.65rem auto 2.5rem}
@@ -38,4 +77,68 @@
 .athlete-deck[data-deck=body] .athlete-deck-placeholder{
   background:radial-gradient(ellipse,transparent 24%,#ffffffa8 25%,transparent 26%,transparent 33%,#ffffff91 34%,transparent 35%),linear-gradient(145deg,#edf7ef,#c7e2d4);
   color:#193c32;border-color:#91b5a2;box-shadow:6px 6px 0 #b6d2c2,12px 12px 0 #dcebe1
+}
+
+/* Fixed three equal columns for modules 01–03. */
+.museum .module-lead:has(>.module-photo + .athlete-deck),
+.module-lead:has(>.module-photo + .athlete-deck){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:2rem!important;
+  align-items:start;
+}
+.module-lead:has(>.module-photo + .athlete-deck)>:first-child{grid-column:1;grid-row:1;min-width:0}
+.module-lead:has(>.module-photo + .athlete-deck)>.module-photo{display:block!important;grid-column:2!important;grid-row:1!important;width:100%!important;max-width:none!important;margin:0!important}
+#her-arena .module-lead:has(>.module-photo + .athlete-deck)>.module-photo{display:block!important}
+.module-lead:has(>.module-photo + .athlete-deck)>.athlete-deck{grid-column:3!important;grid-row:1!important;width:100%!important;max-width:none!important;justify-self:stretch!important;margin:0!important;padding:0!important}
+.athlete-deck[data-deck=nations]{--deck-tone:#225e83}
+.athlete-deck[data-deck=women]{--deck-tone:#67419b}
+.athlete-deck[data-deck=body]{--deck-tone:#34343b}
+.athlete-deck[data-deck] .athlete-deck-placeholder,
+.athlete-deck[data-deck] .athlete-deck-front,
+.athlete-deck[data-deck] .athlete-deck-caption{
+  background:var(--deck-tone)!important;color:#fff!important;
+  border:0!important;box-shadow:none!important;
+}
+.athlete-deck[data-deck] .athlete-deck-front h3{color:#fff!important}
+
+.module-lead:has(>.module-photo + .athlete-deck){align-items:center!important}
+.module-lead:has(>.module-photo + .athlete-deck)>:first-child{align-self:center}
+.module-lead:has(>.module-photo + .athlete-deck)>.module-photo,
+.module-lead:has(>.module-photo + .athlete-deck)>.athlete-deck{align-self:center}
+.module-lead:has(>.module-photo + .athlete-deck)>.module-photo img,
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-stage{height:clamp(260px,21vw,410px)!important;width:100%;object-fit:cover}
+.module-lead:has(>.module-photo + .athlete-deck)>.module-photo figcaption{background:transparent!important;color:#5d5962!important;padding:.65rem 0!important}
+.module-lead:has(>.module-photo + .athlete-deck)>.module-photo{background:transparent!important;color:inherit}
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-back{overflow:auto}
+.athlete-deck[data-deck] .athlete-deck-card,.athlete-deck[data-deck] .athlete-deck-face,.athlete-deck[data-deck] .athlete-deck-placeholder{border-radius:0!important}
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-card,
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-placeholder,
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-front{height:100%!important;min-height:0!important}
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-front img{height:65%!important;object-fit:contain}
+.athlete-deck[data-deck=nations]{--deck-tone:#536b7b}
+.athlete-deck[data-deck=women]{--deck-tone:#70588a}
+.athlete-deck[data-deck=body]{--deck-tone:#505158}
+
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-card,
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-placeholder{
+  border:1px solid color-mix(in srgb,var(--deck-tone) 65%,#fff)!important;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--deck-tone) 25%,transparent)!important;
+}
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-front{
+  display:grid!important;grid-template-columns:55% 45%;grid-template-rows:1fr;
+}
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-front img{
+  width:100%!important;height:100%!important;min-height:0;object-fit:contain;
+}
+.module-lead:has(>.module-photo + .athlete-deck) .athlete-deck-caption{
+  display:flex;flex-direction:column;justify-content:center;padding:.75rem;
+}
+#her-arena .intro .question{font-weight:400!important}
+.athlete-deck[data-deck] .athlete-deck-placeholder{font-size:1.6rem!important;letter-spacing:normal!important}
+.athlete-deck[data-deck=nations] .athlete-deck-placeholder{background:#c5dce9!important;color:#304e62!important}
+.athlete-deck[data-deck] .athlete-deck-placeholder{
+  font-family:"Songti SC","SimSun",Georgia,serif!important;
+  font-weight:400!important;
+  line-height:1.2!important;
 }

@@ -1,0 +1,54 @@
+:root{color-scheme:light;--bg:#f5f2ea;--panel:#fffdf7;--ink:#283936;--muted:#64746f;--gold:#99703a;--line:#d9d4c8;--land:#d4ded5;--sea:#e3edf0}
+body{background:var(--bg)}
+.mast{padding:10px 0;margin-bottom:12px}
+.intro[hidden]{display:none!important}
+.atlas-body{display:block}
+.europe-panel{display:none!important}
+.map-stage{min-height:0;background:#e3edf0}
+.map-top,.map-bottom,.time-filter{background:#faf8f1}
+.atlas{background:#e3edf0;box-shadow:0 12px 35px #554e3920}
+.land{stroke:#a1b2a8}
+.host-land{fill:#d1b47c;stroke:#a28650}
+.host-land:hover,.host-land.selected{fill:#e0c58f}
+.host-land.inactive{fill:var(--land);stroke:#a1b2a8}
+.grid-line{stroke:#6d929a;stroke-opacity:.15}
+.map-pin img{background:#fff8e9;box-shadow:0 3px 8px #56482d44}
+.map-pin img{width:56px;height:74px}
+.home-link{color:inherit;text-decoration:none}
+.home-link:hover{text-decoration:underline}
+.paris-heading{grid-template-columns:1fr auto;align-items:center}
+.paris-heading .poster-meta{grid-column:1/-1}
+.paris-journey-entry{font:500 .75rem/1.3 system-ui,sans-serif;color:inherit;text-decoration:underline}
+.achievement-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;
+  background:#fff4d8;color:#59411f;border:1px solid #c7a66a;border-radius:10px;padding:10px 18px;box-shadow:0 5px 20px #493b2733}
+.achievement-toast:empty{display:none}
+.map-pin{transform:translate(-50%,-50%)}
+.pin-collection{transform:translate(15px,-33px)}
+.pin-label{background:#fffaf0ed;color:var(--ink)}
+.pin-count,.pin-collection{background:#e6cc99;color:#30291d}
+.map-controls button,.close,.country-button,.poster-card,dialog,select,input{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.map-controls button:hover,.close:hover,.country-button:hover,.poster-card:hover{background:#f0e8d9}
+.poster-card img,.poster-art{background:#eee8db}
+.detail-copy p:not(.eyebrow),.dialog-head p:last-child,.artist,.poster-card span,.sources{color:var(--muted)}
+.season-filter button{background:var(--panel);color:var(--muted);border-color:var(--line)}
+.season-filter button[aria-pressed=true],.primary{background:#d9bd86;color:#30291d}
+dialog::backdrop{background:#514c4166;backdrop-filter:blur(3px)}
+.flip-dialog{width:min(360px,90vw);padding:28px;text-align:center;overflow:visible}
+.flip-dialog>.close{position:absolute;right:8px;top:8px}
+.flip-card{width:100%;aspect-ratio:3/4;perspective:1100px;animation:arrive .5s ease both}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s ease}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.flip-inner .poster-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.flip-inner .poster-front img{width:100%;height:100%;object-fit:contain;background:#eee8db}
+.flip-inner .poster-back{box-shadow:0 10px 22px #52452b30}
+.flip-dialog .primary[hidden]{display:none}
+.country-dialog{width:min(1200px,96vw)}
+.country-dialog .poster-grid{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;padding:8px 3px 18px;scroll-snap-type:x proximity}
+.country-dialog .poster-card{flex:0 0 155px;scroll-snap-align:start}
+.country-dialog .poster-card img{height:210px}
+.poster-dialog.guide-only{width:min(1300px,96vw);height:90vh;padding:0;overflow:hidden}
+.poster-dialog.guide-only .poster-detail{display:none}
+.poster-dialog.guide-only #guide-panel{display:block;margin:0;padding:0;border:0;height:100%}
+.poster-dialog.guide-only #guide-frame{display:block;width:100%;height:100%;border:0;border-radius:0}
+@keyframes arrive{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.flip-card{animation:none}.flip-inner{transition:none}}

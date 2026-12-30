@@ -71,11 +71,14 @@
   const posterRoot = 'olympic-posters/olympic-posters/';
   const name = (poster.cityZh || poster.city) + ' ' + poster.year + ' ' +
     (poster.season === 'Winter' ? '冬奥会' : '夏奥会');
-  $('return-poster').href = 'poster-timeline.html?' + new URLSearchParams({ edition: poster.id });
   document.title = name + ' · 单届导览';
   const heading = $('guide-heading');
   const title = el('div', '', heading);
   el('h1', name, title);
+  if (params.get('embed') === '1' && poster.id === '2024-paris') {
+    const entry = link('巴黎沉浸式游玩 ↗', 'journey/index.html', heading, 'paris-journey-entry');
+    entry.target = '_top';
+  }
   if (meta) el('p', [entities.countries[meta.country] || meta.country,
     meta.opening_ceremony + ' 至 ' + meta.closing_ceremony].join(' · '), title, 'guide-meta');
 

@@ -43,6 +43,8 @@
       [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
     }
     remaining.sort(([a], [b]) => Number(earned.has(a)) - Number(earned.has(b)));
+    const requested = new URLSearchParams(location.search).get('sport');
+    if (requested) remaining.sort(([a], [b]) => Number(b === requested) - Number(a === requested));
     round = remaining.slice(0, 2);
     roundIndex = 0;
     showTask();

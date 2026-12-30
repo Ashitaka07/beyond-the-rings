@@ -9,3 +9,4 @@ body:has(> .site-home-return:not([hidden])){padding-top:42px}
 .site-home-return a{color:inherit;text-decoration:none;padding:3px 7px;border-radius:5px}
 .site-home-return a:hover,.site-home-return a:focus-visible{text-decoration:underline;background:#e7ddcf}
 .passport-mascot{object-fit:contain;background:#f8edda;border-radius:8px}
+[data-page-jump]{display:none!important}

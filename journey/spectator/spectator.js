@@ -1,11 +1,8 @@
 (() => {
   const get = id => document.getElementById(id);
-  const id = new URLSearchParams(location.search).get('event');
   const events = window.spectatorEvents;
-  if (!Object.hasOwn(events, id)) {
-    location.replace('../olympic-village/index.html');
-    return;
-  }
+  const requested = new URLSearchParams(location.search).get('event');
+  const id = Object.hasOwn(events, requested) ? requested : 'diving';
   const event = events[id];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const passport = window.olympicPassport;

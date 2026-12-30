@@ -45,7 +45,7 @@
       title: '看台双票', clue: '收藏跳水和竞技体操的两张纪念票',
       fact: '两张纪念票记录了你在跳水和竞技体操看台上的体验。',
       icon: 'journey/art/discoveries/spectator-double-ticket.svg',
-      href: 'index.html#play'
+      href: 'journey/spectator/index.html?event=diving'
     },
     'favorite-exhibit': {
       title: '心中的展品', clue: '在巴黎奥运展馆选定一件最喜欢的展品',

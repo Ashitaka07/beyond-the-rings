@@ -6,6 +6,12 @@
     const links = [...root.querySelectorAll('a[href]')];
     if (root.matches?.('a[href]')) links.push(root);
     for (const link of links) {
+      if (!link.closest('.site-home-return') && /\.html(?:[?#]|$)/i.test(link.getAttribute('href') || '')) {
+        link.hidden = true;
+        link.setAttribute('data-page-jump', '');
+        link.removeAttribute('href');
+        continue;
+      }
       if (!external(link.getAttribute('href'))) continue;
       link.removeAttribute('href');
       link.removeAttribute('target');
